@@ -51,7 +51,6 @@ export default function LocationView({ id }: { id: Branch["id"] }) {
         intro={text.intro}
       />
       <JsonLd data={locationLd(branch)} />
-      <OfficeDetails id={id} />
       <section className="py-14">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8">
           <div className="space-y-4 text-base leading-relaxed text-slate-700">
@@ -71,6 +70,7 @@ export default function LocationView({ id }: { id: Branch["id"] }) {
                 christholidaystravels@gmail.com
               </a>
             </p>
+            <OfficeDetails id={id} embedded />
             <p>Ask about domestic tours, international tours, honeymoons, group tours, corporate trips, flights, hotels or visa guidance. Enquire for the price.</p>
           </div>
           <aside className="rounded-3xl bg-sky/70 p-6 ring-1 ring-slate-100">
