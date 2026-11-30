@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Holiday Destinations",
-  description: "Destinations planned by Christ Holidays & Travels: Kerala, Kashmir, Goa, Ooty, Dubai, Singapore, Bali and more. Enquire for the price from Salem, Madurai or Tuticorin.",
+  description: "Holiday destinations from Christ Holidays & Travels: Kerala, Kashmir, Goa, Dubai, Singapore, Bali and more, planned from Salem and Madurai.",
   path: "/destinations",
 });
 
@@ -34,6 +34,13 @@ export default function DestinationsPage() {
                 <DestinationTile key={card.name} card={card} />
               ))}
           </div>
+          <h2 className="mt-12 text-2xl font-extrabold text-navy">From Salem and Madurai</h2>
+          <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-slate-700">
+            <li><Link href="/tour-packages-from-salem" className="font-semibold text-navy underline">Tour packages from Salem</Link></li>
+            <li><Link href="/tour-packages-from-madurai" className="font-semibold text-navy underline">Tour packages from Madurai</Link></li>
+            <li><Link href="/international-tour-packages-from-salem" className="font-semibold text-navy underline">International tour packages from Salem</Link></li>
+            <li><Link href="/international-tour-packages-from-madurai" className="font-semibold text-navy underline">International tour packages from Madurai</Link></li>
+          </ul>
           <h2 className="mt-12 text-2xl font-extrabold text-navy">International</h2>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {destinationCards

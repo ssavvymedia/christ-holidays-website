@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import LocationView from "@/components/LocationView";
-import { pageMetadata } from "@/lib/seo";
+import CatalogView from "@/components/CatalogView";
+import JsonLd from "@/components/JsonLd";
+import OfficeDetails from "@/components/OfficeDetails";
+import { maduraiLocation } from "@/data/location-pages";
+import { locationLd, pageMetadata } from "@/lib/seo";
+import { branches } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Madurai Travel Agency Office",
-  description: "Christ Holidays & Travels branch in Madurai, Tamil Nadu. Call +91 63743 95526 to plan a holiday. Enquire for the price. The street address is shared on request.",
-  path: "/locations/madurai",
-});
+const branch = branches.find((item) => item.id === "madurai");
+
+export const metadata: Metadata = pageMetadata(maduraiLocation);
 
 export default function MaduraiPage() {
-  return <LocationView id="madurai" />;
+  if (!branch) return null;
+  return (
+    <>
+      <JsonLd data={locationLd(branch)} />
+      <CatalogView page={maduraiLocation} insert={<OfficeDetails id="madurai" />} />
+    </>
+  );
 }

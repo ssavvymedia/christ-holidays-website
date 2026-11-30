@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Thoothukudi (Tuticorin) Travel Agency Office",
-  description: "Christ Holidays & Travels in Thoothukudi, also called Tuticorin. Call +91 77081 04235. A Tamil Nadu travel agency office for holiday planning. Enquire for the price.",
+  description: "Christ Holidays & Travels in Thoothukudi (Tuticorin). Call +91 77081 04235 to plan a domestic or international holiday.",
   path: "/locations/thoothukudi",
 });
 

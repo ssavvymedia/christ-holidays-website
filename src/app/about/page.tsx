@@ -8,9 +8,9 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Christ Holidays & Travels",
+  title: "About us",
   description:
-    "Christ Holidays & Travels was founded in 2017 by Dr. B. Absal Sherif (BBA, MBA, Doctorate of Commerce), who has worked in travel since 2008. Offices in Salem, Madurai and Thoothukudi.",
+    "Founded in 2017 by Dr. B. Absal Sherif, in travel since 2008. Christ Holidays & Travels serves Salem, Madurai and Thoothukudi.",
   path: "/about",
 });
 

@@ -11,9 +11,9 @@ import { faqLd, pageMetadata } from "@/lib/seo";
 import { branches, EMAIL, faqs, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Christ Holidays & Travels | Holiday Packages from Salem, Madurai and Tuticorin",
+  title: "Travel Agency in Salem & Madurai | Christ Holidays & Travels",
   description:
-    "Plan domestic and international holidays with Christ Holidays & Travels, a travel agency in Salem, Madurai and Thoothukudi (Tuticorin). Honeymoons, group and corporate tours, flights, hotels and visa support. Enquire for the price.",
+    "Christ Holidays & Travels plans domestic & international tours, honeymoons, group trips, flights and visas from Salem, Madurai and Thoothukudi. Get a quote",
   path: "/",
   absolute: true,
 });
@@ -120,9 +120,11 @@ const tripStyles = [
 ];
 
 const services = [
-  { title: "Visa Assistance", text: "Guidance on documents and application steps for the trips we plan. The embassy decides the result.", href: "/travel-services#visa" },
-  { title: "Flight Booking", text: "Flight options, including a request for a group, matched to your holiday dates.", href: "/travel-services#flights" },
+  { title: "Visa Assistance", text: "Document guidance and form review for international trips. The embassy decides the result.", href: "/travel-services/visa-assistance" },
+  { title: "Flight Booking", text: "Domestic and international air tickets, shown to you before they are issued.", href: "/travel-services/flight-booking" },
   { title: "Hotel Booking", text: "Stays shortlisted to your budget and location, then named in the quote.", href: "/travel-services#hotels" },
+  { title: "Pilgrimage Tours", text: "Temple and holy land journeys for families and groups.", href: "/travel-experiences/pilgrimage-tours" },
+  { title: "Car & Cab Rental", text: "Cars and cabs for a holiday, a local day or an outstation trip.", href: "/travel-services/car-rental" },
   { title: "Customised Holidays", text: "A trip outline built around your destination, dates and preferences.", href: "/contact" },
 ];
 
@@ -150,6 +152,7 @@ export default function Home() {
             alt="A mountain lake and forest, the Christ Holidays homepage banner"
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center"
             sizes="100vw"
           />
@@ -158,13 +161,12 @@ export default function Home() {
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pt-16 lg:pb-20">
             <div>
-              <h1 className="text-[2.35rem] leading-[1.1] font-extrabold tracking-tight text-navy sm:text-5xl lg:text-[3.4rem]">
-                Plan Your
-                <br />
-                <span className="mark">Next Holiday</span>
-                <br />
-                with Experts
+              <h1 className="text-[1.85rem] leading-[1.15] font-extrabold tracking-tight text-navy sm:text-4xl lg:text-[2.7rem]">
+                Travel Agency in Salem, Madurai & Thoothukudi
               </h1>
+              <p className="mt-4 text-2xl leading-tight font-extrabold tracking-tight text-navy sm:text-3xl">
+                Plan Your <span className="mark">Next Holiday</span> with Experts
+              </p>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed font-medium text-navy/80">
                 Domestic and international holidays from our Salem, Madurai and Tuticorin offices. Honeymoons, group tours, flights and visa support. Enquire for the price.
               </p>
@@ -432,13 +434,13 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="mb-3 text-3xl font-extrabold text-navy md:text-4xl">
-              Visa, Flights & <span className="mark-line">Travel Support</span>
+              Flights, Visas & <span className="mark-line">More</span>
             </h2>
             <p className="mb-8 max-w-2xl text-sm text-navy/80">
-              Holiday planning can include visa guidance, flight options and hotel bookings, handled alongside your itinerary.
+              International air tickets, hotels, visa help, pilgrimage tours and car or cab rental, arranged with the holiday or on their own.
             </p>
           </Reveal>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((item, i) => (
               <Reveal key={item.title} delay={i * 60}>
                 <Link href={item.href} className="block rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-lg">

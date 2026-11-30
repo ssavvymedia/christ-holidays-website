@@ -7,7 +7,7 @@ import { branches, EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Offices in Salem, Madurai and Thoothukudi",
-  description: "Christ Holidays & Travels has travel agency offices in Salem, Madurai and Thoothukudi (Tuticorin), Tamil Nadu. Call, WhatsApp or email. Street addresses are shared on request.",
+  description: "Travel agency offices of Christ Holidays & Travels in Salem, Madurai and Thoothukudi (Tuticorin). Call, WhatsApp or email.",
   path: "/locations",
 });
 
@@ -21,7 +21,7 @@ export default function LocationsPage() {
         ]}
         eyebrow="Tamil Nadu"
         title="Our offices"
-        intro="Three travel agency offices: Salem (head office), Madurai and Thoothukudi, also called Tuticorin. Street addresses are not published. Call before you visit."
+        intro="Three travel agency offices: Salem (head office), Madurai and Thoothukudi, also called Tuticorin. Call the office you want to speak with."
       />
       <section className="py-14">
         <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-3 lg:px-8">

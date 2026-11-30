@@ -5,6 +5,7 @@ export const EMAIL = "christholidaystravels@gmail.com";
 export const WHATSAPP_NUMBER = "919629879026";
 export const WHATSAPP_DISPLAY = "+91 96298 79026";
 export const WHATSAPP_URL = "https://wa.me/919629879026";
+export const QUOTE_NOTE = "Prices, fares and visas are confirmed in your written quote.";
 
 export const founder = {
   name: "Dr. B. Absal Sherif",
@@ -26,6 +27,58 @@ export type Branch = {
   path: string;
   headOffice?: boolean;
 };
+
+export type OpeningHoursSpec = {
+  /** Schema.org day names, for example "Monday" or "https://schema.org/Monday". */
+  dayOfWeek: string[];
+  /** 24-hour time, for example "09:30". */
+  opens: string;
+  /** 24-hour time, for example "18:30". */
+  closes: string;
+};
+
+/**
+ * Public details for one office. Leave a field unset until the owner confirms it.
+ * The page and the TravelAgency schema omit anything that is still empty.
+ *
+ * TODO: Salem street address and PIN. Public listings disagree (1/187 DV Challam Complex, No. 32, 15/183 Advaitha Ashram Road, Swarnapuri). Do not publish one until the owner picks it.
+ * TODO: Madurai street address and PIN. The owner will send this shortly. Keep this slot empty until then.
+ * TODO: Thoothukudi street address and PIN.
+ * TODO: Opening hours for each office.
+ * TODO: Google Business Profile or Maps URL, and a map embed URL, for each office.
+ * TODO: Latitude and longitude for each office.
+ * TODO: Landmark and areas served, only after the owner confirms them.
+ * TODO: sameAs profile URLs for each office, only after the owner confirms the listing is theirs.
+ */
+export type OfficeProfile = {
+  streetAddress?: string;
+  postalCode?: string;
+  latitude?: number;
+  longitude?: number;
+  mapUrl?: string;
+  mapEmbedUrl?: string;
+  openingHours?: OpeningHoursSpec[];
+  hoursLabel?: string;
+  sameAs?: string[];
+};
+
+export const officeProfiles: Record<Branch["id"], OfficeProfile> = {
+  salem: {},
+  madurai: {},
+  thoothukudi: {},
+};
+
+/**
+ * Profiles that belong to the company.
+ * TODO: add URLs only after the owner confirms Facebook, Instagram, Sulekha, IndiaMART and Justdial listings are theirs. The Namakkal Justdial listing is unconfirmed and must stay off this list.
+ */
+export const organizationSameAs: string[] = [];
+
+/**
+ * Countries named as a visa-assistance list.
+ * TODO: publish this only after the owner confirms which visas the offices actually handle.
+ */
+export const visaCountries: readonly string[] = [];
 
 export const branches: readonly Branch[] = [
   {
@@ -94,13 +147,23 @@ export const mainNav: NavItem[] = [
       { href: "/international-tour-packages/europe", label: "Europe" },
     ],
   },
-  { href: "/destinations", label: "Destinations" },
+  {
+    href: "/destinations",
+    label: "Destinations",
+    children: [
+      { href: "/tour-packages-from-salem", label: "Packages from Salem" },
+      { href: "/tour-packages-from-madurai", label: "Packages from Madurai" },
+      { href: "/international-tour-packages-from-salem", label: "International from Salem" },
+      { href: "/international-tour-packages-from-madurai", label: "International from Madurai" },
+    ],
+  },
   { href: "/travel-experiences/honeymoon-packages", label: "Honeymoon" },
   {
     href: "/travel-experiences/group-tours",
     label: "Groups",
     children: [
       { href: "/travel-experiences/group-tours", label: "Group Tours" },
+      { href: "/travel-experiences/pilgrimage-tours", label: "Pilgrimage Tours" },
       { href: "/travel-experiences/corporate-tours", label: "Corporate Tours" },
     ],
   },
@@ -108,9 +171,10 @@ export const mainNav: NavItem[] = [
     href: "/travel-services",
     label: "Services",
     children: [
-      { href: "/travel-services#flights", label: "Flights" },
+      { href: "/travel-services/flight-booking", label: "Flight Booking" },
+      { href: "/travel-services/visa-assistance", label: "Visa Assistance" },
       { href: "/travel-services#hotels", label: "Hotels" },
-      { href: "/travel-services#visa", label: "Visa Assistance" },
+      { href: "/travel-services/car-rental", label: "Car & Cab Rental" },
     ],
   },
   { href: "/about", label: "About" },
@@ -148,7 +212,7 @@ export const faqs: Faq[] = [
   {
     question: "What should I share to get a quote?",
     answer:
-      "Destination or region, approximate dates, number of adults and children, and the kind of stay you prefer. Mention a honeymoon, a family trip, a group or a company tour if that applies. A street address for the office is shared when you arrange a visit.",
+      "Destination or region, approximate dates, number of adults and children, and the kind of stay you prefer. Mention a honeymoon, a family trip, a group or a company tour if that applies.",
   },
   {
     question: "Can you arrange honeymoon, group and corporate travel?",
@@ -166,8 +230,8 @@ export const faqs: Faq[] = [
       "This website does not take card payments. Any advance, balance date and cancellation terms are written in the quotation, because they depend on the hotels, airlines and other suppliers for that trip.",
   },
   {
-    question: "Do you have a published street address?",
+    question: "How do I visit an office?",
     answer:
-      "Street addresses are not listed on this website. Call or WhatsApp the Salem, Madurai or Thoothukudi team and they will explain how to visit or continue the enquiry by phone.",
+      "Call or WhatsApp the Salem, Madurai or Thoothukudi team and they will explain how to visit or continue the enquiry by phone.",
   },
 ];

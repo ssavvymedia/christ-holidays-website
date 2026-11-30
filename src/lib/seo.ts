@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import type { Crumb, PageFaq } from "@/lib/content";
-import { branches, EMAIL, founder, LEGAL_NAME, SITE_NAME, SITE_URL, type Branch } from "@/lib/site";
+import {
+  branches,
+  EMAIL,
+  founder,
+  LEGAL_NAME,
+  officeProfiles,
+  organizationSameAs,
+  SITE_NAME,
+  SITE_URL,
+  type Branch,
+  type OfficeProfile,
+} from "@/lib/site";
 
 const ogImage = {
   url: "/og.png",
@@ -48,12 +59,21 @@ export function breadcrumbLd(crumbs: Crumb[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((crumb, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: crumb.name,
-      item: absolute(crumb.path),
-    })),
+    itemListElement: crumbs.map((crumb, index) => {
+      const url = absolute(crumb.path);
+      const name = crumb.name;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item: {
+          "@type": "WebPage",
+          "@id": url,
+          name,
+          url,
+        },
+      };
+    }),
   };
 }
 
@@ -72,19 +92,23 @@ export function faqLd(items: PageFaq[]) {
   };
 }
 
-function postalAddress(branch: Branch) {
+function postalAddress(branch: Branch, profile: OfficeProfile) {
   return {
     "@type": "PostalAddress",
+    ...(profile.streetAddress ? { streetAddress: profile.streetAddress } : {}),
     addressLocality: branch.city,
     addressRegion: "Tamil Nadu",
+    ...(profile.postalCode ? { postalCode: profile.postalCode } : {}),
     addressCountry: "IN",
   };
 }
 
 function officeNode(branch: Branch) {
+  const profile = officeProfiles[branch.id];
   const name = branch.alsoKnownAs
     ? `${SITE_NAME} — ${branch.city} (${branch.alsoKnownAs})`
     : `${SITE_NAME} — ${branch.city}`;
+  const hasGeo = typeof profile.latitude === "number" && typeof profile.longitude === "number";
   return {
     "@type": ["TravelAgency", "LocalBusiness"],
     "@id": `${SITE_URL}/#${branch.id}`,
@@ -93,11 +117,60 @@ function officeNode(branch: Branch) {
     telephone: branch.phone,
     image: `${SITE_URL}/assets/logo.png`,
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
-    address: postalAddress(branch),
+    address: postalAddress(branch, profile),
+    ...(hasGeo
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: profile.latitude,
+            longitude: profile.longitude,
+          },
+        }
+      : {}),
+    ...(profile.openingHours?.length
+      ? {
+          openingHoursSpecification: profile.openingHours.map((hours) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: hours.dayOfWeek,
+            opens: hours.opens,
+            closes: hours.closes,
+          })),
+        }
+      : {}),
+    ...(profile.mapUrl ? { hasMap: profile.mapUrl } : {}),
+    ...(profile.sameAs?.length ? { sameAs: profile.sameAs } : {}),
     areaServed: [
       { "@type": "City", name: branch.city },
       { "@type": "AdministrativeArea", name: "Tamil Nadu" },
       { "@type": "Country", name: "India" },
+    ],
+  };
+}
+
+export function serviceLd({
+  name,
+  serviceType,
+  description,
+  path,
+}: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: absolute(path),
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: [
+      { "@type": "City", name: "Salem" },
+      { "@type": "City", name: "Madurai" },
+      { "@type": "City", name: "Thoothukudi" },
+      { "@type": "AdministrativeArea", name: "Tamil Nadu" },
     ],
   };
 }
@@ -136,6 +209,7 @@ export function organizationGraph() {
         image: `${SITE_URL}/assets/logo.png`,
         email: EMAIL,
         telephone: "+919629879026",
+        sameAs: organizationSameAs,
         description:
           "Christ Holidays & Travels was founded in 2017 by Dr. B. Absal Sherif. The company plans domestic and international holidays from offices in Salem, Madurai and Thoothukudi, Tamil Nadu, India.",
         founder: { "@id": `${SITE_URL}/#founder` },

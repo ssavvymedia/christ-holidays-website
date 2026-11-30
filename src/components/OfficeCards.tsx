@@ -8,7 +8,7 @@ export default function OfficeCards({ heading = "Offices in Tamil Nadu" }: { hea
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-extrabold text-navy md:text-4xl">{heading}</h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-700">
-          Call the travel agency office nearest you in Salem, Madurai or Thoothukudi (Tuticorin). Street addresses are shared when you arrange a visit.
+          Call the travel agency office nearest you in Salem, Madurai or Thoothukudi (Tuticorin).
         </p>
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {branches.map((branch) => (

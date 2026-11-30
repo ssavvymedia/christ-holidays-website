@@ -7,8 +7,8 @@ import { branches, EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Christ Holidays & Travels",
-  description: "Contact the Christ Holidays & Travels offices in Salem, Madurai and Thoothukudi (Tuticorin). Call, WhatsApp +91 96298 79026, or email christholidaystravels@gmail.com.",
+  title: "Contact us",
+  description: "Call Christ Holidays & Travels in Salem, Madurai or Thoothukudi. WhatsApp +91 96298 79026 or email christholidaystravels@gmail.com.",
   path: "/contact",
 });
 

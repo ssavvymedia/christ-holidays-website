@@ -97,11 +97,12 @@ export const pages = {
   },
   kerala: {
     path: "/domestic-tour-packages/south-india/kerala",
-    title: "Kerala Tour Packages",
+    title: "Kerala Tour Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Kerala holidays with Munnar, the backwaters and the coast. Christ Holidays & Travels in Salem, Madurai and Thoothukudi will quote after you enquire.",
     crumbs: [home, { name: "Domestic Tours", path: "/domestic-tour-packages" }, { name: "South India", path: "/domestic-tour-packages/south-india" }, { name: "Kerala", path: "/domestic-tour-packages/south-india/kerala" }],
     eyebrow: "South India",
-    h1: "Kerala Tour Packages",
+    h1: "Kerala Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/kerala.jpg", alt: "Palm-lined backwaters in Kerala" },
     intro: [
       "Kerala trips usually mix the hills, the backwaters and a little time on the coast. Christ Holidays & Travels builds that route around your dates rather than a fixed departure.",
@@ -327,11 +328,12 @@ export const pages = {
   },
   kashmir: {
     path: "/domestic-tour-packages/north-india/kashmir",
-    title: "Kashmir Tour Packages",
+    title: "Kashmir Tour Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Kashmir holidays covering Srinagar, Gulmarg and Pahalgam. Enquire for the price with Christ Holidays & Travels in Salem, Madurai or Thoothukudi.",
     crumbs: [home, { name: "Domestic Tours", path: "/domestic-tour-packages" }, { name: "North India", path: "/domestic-tour-packages/north-india" }, { name: "Kashmir", path: "/domestic-tour-packages/north-india/kashmir" }],
     eyebrow: "North India",
-    h1: "Kashmir Tour Packages",
+    h1: "Kashmir Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/kashmir.jpg", alt: "A mountain lake in Kashmir" },
     intro: [
       "Kashmir plans from Christ Holidays & Travels are usually based in Srinagar, with day trips to Gulmarg and Pahalgam. A houseboat night is something you can ask for. It is not assumed.",
@@ -408,11 +410,12 @@ export const pages = {
   },
   rajasthan: {
     path: "/domestic-tour-packages/north-india/rajasthan",
-    title: "Rajasthan Tour Packages",
+    title: "Rajasthan Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Rajasthan holidays covering Jaipur, Udaipur, Jaisalmer and the Golden Triangle. Enquire for the price with Christ Holidays & Travels.",
     crumbs: [home, { name: "Domestic Tours", path: "/domestic-tour-packages" }, { name: "North India", path: "/domestic-tour-packages/north-india" }, { name: "Rajasthan", path: "/domestic-tour-packages/north-india/rajasthan" }],
     eyebrow: "North India",
-    h1: "Rajasthan Tour Packages",
+    h1: "Rajasthan Tour Packages from Salem & Madurai",
     intro: [
       "Rajasthan routes are built from the cities you actually want to see. A short trip might be Jaipur only. A longer one can link Udaipur, Jodhpur and Jaisalmer, or follow the Golden Triangle of Delhi, Agra and Jaipur.",
       "Driving days in Rajasthan are long. The quote will say so, and it will carry the price. Nothing here is a fixed departure.",
@@ -473,11 +476,12 @@ export const pages = {
   },
   andaman: {
     path: "/domestic-tour-packages/islands/andaman",
-    title: "Andaman Tour Packages",
+    title: "Andaman Tour Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Andaman holidays covering Port Blair, Havelock and Neil Island. Enquire for the price with Christ Holidays & Travels in Tamil Nadu.",
     crumbs: [home, { name: "Domestic Tours", path: "/domestic-tour-packages" }, { name: "Islands", path: "/domestic-tour-packages/islands" }, { name: "Andaman", path: "/domestic-tour-packages/islands/andaman" }],
     eyebrow: "Islands",
-    h1: "Andaman Tour Packages",
+    h1: "Andaman Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/andaman.jpg", alt: "Clear shallow water along an Andaman beach" },
     intro: [
       "An Andaman holiday runs on flights into Port Blair and ferries between the islands. Christ Holidays & Travels plans the order of Port Blair, Havelock (Swaraj Dweep) and Neil Island (Shaheed Dweep) around those timings.",
@@ -512,7 +516,7 @@ export const pages = {
   eastIndia: {
     path: "/domestic-tour-packages/east-india",
     title: "East India Tour Packages",
-    description: "Sikkim, Darjeeling and Meghalaya holidays planned on enquiry by Christ Holidays & Travels. No fixed price is listed. Offices in Salem, Madurai and Tuticorin.",
+    description: "Sikkim, Darjeeling and Meghalaya holidays planned on enquiry by Christ Holidays & Travels. Offices in Salem, Madurai and Tuticorin.",
     crumbs: [home, { name: "Domestic Tours", path: "/domestic-tour-packages" }, { name: "East India", path: "/domestic-tour-packages/east-india" }],
     eyebrow: "Domestic tours",
     h1: "East India Tour Packages",
@@ -548,7 +552,7 @@ export const pages = {
   international: {
     path: "/international-tour-packages",
     title: "International Tour Packages",
-    description: "International holidays to Asia, the Middle East and Europe, planned by Christ Holidays & Travels from Salem, Madurai and Thoothukudi. Enquire for the price.",
+    description: "International holidays to Asia, the Middle East and Europe from Christ Holidays & Travels in Salem, Madurai and Thoothukudi.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }],
     eyebrow: "Overseas holidays",
     h1: "International Tour Packages",
@@ -608,11 +612,12 @@ export const pages = {
   },
   singapore: {
     path: "/international-tour-packages/asia/singapore",
-    title: "Singapore Tour Packages",
+    title: "Singapore Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Singapore city holidays with Gardens by the Bay, Sentosa and family sightseeing. Enquire for the price with Christ Holidays & Travels.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Asia", path: "/international-tour-packages/asia" }, { name: "Singapore", path: "/international-tour-packages/asia/singapore" }],
     eyebrow: "Asia",
-    h1: "Singapore Tour Packages",
+    h1: "Singapore Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/singapore.jpg", alt: "Singapore skyline along the waterfront" },
     intro: [
       "Singapore works well as a short city holiday, especially for families. Christ Holidays & Travels can pair it with Malaysia or Bali if you have extra nights.",
@@ -646,11 +651,12 @@ export const pages = {
   },
   thailand: {
     path: "/international-tour-packages/asia/thailand",
-    title: "Thailand Tour Packages",
+    title: "Thailand Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Thailand holidays for Bangkok, Pattaya and Phuket. Christ Holidays & Travels in Salem, Madurai and Thoothukudi will quote after you enquire.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Asia", path: "/international-tour-packages/asia" }, { name: "Thailand", path: "/international-tour-packages/asia/thailand" }],
     eyebrow: "Asia",
-    h1: "Thailand Tour Packages",
+    h1: "Thailand Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/thailand.jpg", alt: "A temple roof in Thailand" },
     intro: [
       "Thailand trips are shaped by the base you choose. Bangkok and Pattaya suit a first city-and-beach visit. Phuket suits travellers who want the beach to be the point of the trip.",
@@ -715,11 +721,12 @@ export const pages = {
   },
   malaysia: {
     path: "/international-tour-packages/asia/malaysia",
-    title: "Malaysia Tour Packages",
+    title: "Malaysia Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Malaysia holidays for Kuala Lumpur, Langkawi and Penang. Ask Christ Holidays & Travels for a quote. Offices in Salem, Madurai and Thoothukudi.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Asia", path: "/international-tour-packages/asia" }, { name: "Malaysia", path: "/international-tour-packages/asia/malaysia" }],
     eyebrow: "Asia",
-    h1: "Malaysia Tour Packages",
+    h1: "Malaysia Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/malaysia.jpg", alt: "The Petronas Towers in Kuala Lumpur" },
     intro: [
       "Malaysia trips often start in Kuala Lumpur and add either Langkawi or Penang. Doing both in a short holiday means another flight, so the quote will show that clearly.",
@@ -745,11 +752,12 @@ export const pages = {
   },
   maldives: {
     path: "/international-tour-packages/asia/maldives",
-    title: "Maldives Tour Packages",
+    title: "Maldives Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Maldives island stays planned around your dates and resort choice. Enquire for the price with Christ Holidays & Travels in Tamil Nadu.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Asia", path: "/international-tour-packages/asia" }, { name: "Maldives", path: "/international-tour-packages/asia/maldives" }],
     eyebrow: "Asia",
-    h1: "Maldives Tour Packages",
+    h1: "Maldives Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/maldives.jpg", alt: "Shallow turquoise water meeting a white Maldives beach" },
     intro: [
       "A Maldives holiday is a resort stay. The island, the transfer from Malé and the meal plan change the price more than the number of sightseeing days, because there is little sightseeing in the usual sense.",
@@ -782,11 +790,12 @@ export const pages = {
   },
   sriLanka: {
     path: "/international-tour-packages/asia/sri-lanka",
-    title: "Sri Lanka Tour Packages",
+    title: "Sri Lanka Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Sri Lanka holidays through the cultural triangle, Kandy, tea country and the coast. Enquire for the price with Christ Holidays & Travels.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Asia", path: "/international-tour-packages/asia" }, { name: "Sri Lanka", path: "/international-tour-packages/asia/sri-lanka" }],
     eyebrow: "Asia",
-    h1: "Sri Lanka Tour Packages",
+    h1: "Sri Lanka Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/srilanka.jpg", alt: "Green hillsides and a coastal road in Sri Lanka" },
     intro: [
       "Sri Lanka rewards a loop rather than a single hotel. A typical request runs from the cultural triangle to Kandy, Nuwara Eliya and a southern beach such as Bentota or Mirissa.",
@@ -848,11 +857,12 @@ export const pages = {
   },
   dubai: {
     path: "/international-tour-packages/middle-east/dubai",
-    title: "Dubai Tour Packages",
+    title: "Dubai Tour Packages from Salem & Madurai | Christ Holidays",
+    absolute: true,
     description: "Dubai holidays with city time, a desert outing and an optional Abu Dhabi day. Enquire for the price with Christ Holidays & Travels.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Middle East", path: "/international-tour-packages/middle-east" }, { name: "Dubai", path: "/international-tour-packages/middle-east/dubai" }],
     eyebrow: "Middle East",
-    h1: "Dubai Tour Packages",
+    h1: "Dubai Tour Packages from Salem & Madurai",
     image: { src: "/assets/home/dubai.jpg", alt: "Dubai city skyline reflected in the water" },
     intro: [
       "A Dubai holiday from Christ Holidays & Travels is a hotel stay plus the outings you actually want. Burj Khalifa tickets, a desert safari, a marina cruise and an Abu Dhabi day are all optional.",
@@ -888,7 +898,7 @@ export const pages = {
   europe: {
     path: "/international-tour-packages/europe",
     title: "Europe Tour Packages",
-    description: "Europe holidays built around the countries and dates you choose. No fixed fare is published. Enquire with Christ Holidays & Travels in Salem, Madurai or Tuticorin.",
+    description: "Europe holidays built around the countries and dates you choose. Enquire with Christ Holidays & Travels in Salem, Madurai or Tuticorin.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Europe", path: "/international-tour-packages/europe" }],
     eyebrow: "International tours",
     h1: "Europe Tour Packages",
@@ -1054,6 +1064,7 @@ export const pages = {
     faqs: faqsFor("group"),
     related: [
       { title: "Corporate tours", href: "/travel-experiences/corporate-tours", text: "For company offsites and team travel." },
+      { title: "Pilgrimage tours", href: "/travel-experiences/pilgrimage-tours", text: "Temple and holy land journeys for a group." },
       { title: "Domestic tours", href: "/domestic-tour-packages", text: "Regions that work well for groups." },
     ],
     whatsapp: "Hello Christ Holidays, we are planning a group tour.",

@@ -55,8 +55,13 @@ export default function Footer() {
               <li><Link href="/international-tour-packages" className="hover:text-yellow">International Tours</Link></li>
               <li><Link href="/destinations" className="hover:text-yellow">Destinations</Link></li>
               <li><Link href="/tour-packages" className="hover:text-yellow">Sample Packages</Link></li>
+              <li><Link href="/tour-packages-from-salem" className="hover:text-yellow">Packages from Salem</Link></li>
+              <li><Link href="/tour-packages-from-madurai" className="hover:text-yellow">Packages from Madurai</Link></li>
+              <li><Link href="/international-tour-packages-from-salem" className="hover:text-yellow">International from Salem</Link></li>
+              <li><Link href="/international-tour-packages-from-madurai" className="hover:text-yellow">International from Madurai</Link></li>
               <li><Link href="/travel-experiences/honeymoon-packages" className="hover:text-yellow">Honeymoon Packages</Link></li>
               <li><Link href="/travel-experiences/group-tours" className="hover:text-yellow">Group Tours</Link></li>
+              <li><Link href="/travel-experiences/pilgrimage-tours" className="hover:text-yellow">Pilgrimage Tours</Link></li>
               <li><Link href="/travel-experiences/corporate-tours" className="hover:text-yellow">Corporate Tours</Link></li>
               <li><Link href="/faq" className="hover:text-yellow">FAQs</Link></li>
             </ul>
@@ -74,9 +79,10 @@ export default function Footer() {
           <div>
             <h2 className="mb-4 text-base font-semibold">Travel Services</h2>
             <ul className="space-y-2 text-sm text-blue-100">
-              <li><Link href="/travel-services#visa" className="hover:text-yellow">Visa Assistance</Link></li>
-              <li><Link href="/travel-services#flights" className="hover:text-yellow">Flight Booking</Link></li>
+              <li><Link href="/travel-services/visa-assistance" className="hover:text-yellow">Visa Assistance</Link></li>
+              <li><Link href="/travel-services/flight-booking" className="hover:text-yellow">Flight Booking</Link></li>
               <li><Link href="/travel-services#hotels" className="hover:text-yellow">Hotel Booking</Link></li>
+              <li><Link href="/travel-services/car-rental" className="hover:text-yellow">Car & Cab Rental</Link></li>
               <li><Link href="/contact" className="hover:text-yellow">Customised Holidays</Link></li>
             </ul>
           </div>
