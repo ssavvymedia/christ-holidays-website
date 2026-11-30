@@ -96,18 +96,18 @@ function postalAddress(branch: Branch, profile: OfficeProfile) {
   return {
     "@type": "PostalAddress",
     ...(profile.streetAddress ? { streetAddress: profile.streetAddress } : {}),
-    addressLocality: branch.city,
-    addressRegion: "Tamil Nadu",
+    addressLocality: profile.addressLocality ?? branch.city,
+    addressRegion: profile.addressRegion ?? "Tamil Nadu",
     ...(profile.postalCode ? { postalCode: profile.postalCode } : {}),
-    addressCountry: "IN",
+    addressCountry: profile.addressCountry ?? "IN",
   };
 }
 
 function officeNode(branch: Branch) {
   const profile = officeProfiles[branch.id];
-  const name = branch.alsoKnownAs
-    ? `${SITE_NAME} — ${branch.city} (${branch.alsoKnownAs})`
-    : `${SITE_NAME} — ${branch.city}`;
+  const name =
+    profile.name ??
+    (branch.alsoKnownAs ? `${SITE_NAME} — ${branch.city} (${branch.alsoKnownAs})` : `${SITE_NAME} — ${branch.city}`);
   const hasGeo = typeof profile.latitude === "number" && typeof profile.longitude === "number";
   return {
     "@type": ["TravelAgency", "LocalBusiness"],

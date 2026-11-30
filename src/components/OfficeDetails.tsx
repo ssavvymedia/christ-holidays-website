@@ -27,6 +27,7 @@ export default function OfficeDetails({ id, embedded = false }: { id: Branch["id
     <>
       {!embedded && (
         <>
+          {profile.name && <p className="font-semibold text-navy">{profile.name}</p>}
           <p>
             Phone:{" "}
             <a href={branch.tel} className="font-semibold text-navy underline">

@@ -42,29 +42,60 @@ export type OpeningHoursSpec = {
  * The page and the TravelAgency schema omit anything that is still empty.
  *
  * TODO: Salem street address and PIN. Public listings disagree (1/187 DV Challam Complex, No. 32, 15/183 Advaitha Ashram Road, Swarnapuri). Do not publish one until the owner picks it.
- * TODO: Madurai street address and PIN. The owner will send this shortly. Keep this slot empty until then.
  * TODO: Thoothukudi street address and PIN.
- * TODO: Opening hours for each office.
- * TODO: Google Business Profile or Maps URL, and a map embed URL, for each office.
- * TODO: Latitude and longitude for each office.
+ * TODO: Opening hours, map, and coordinates for Salem and Thoothukudi.
  * TODO: Landmark and areas served, only after the owner confirms them.
  * TODO: sameAs profile URLs for each office, only after the owner confirms the listing is theirs.
  */
 export type OfficeProfile = {
+  /** Name shown on the Google Business Profile, used as the TravelAgency name when set. */
+  name?: string;
   streetAddress?: string;
+  addressLocality?: string;
+  addressRegion?: string;
   postalCode?: string;
+  addressCountry?: string;
   latitude?: number;
   longitude?: number;
+  /** Google Business Profile or Maps URL. Rendered as hasMap and a link. */
   mapUrl?: string;
+  /** iframe src. The GBP place URL itself cannot be framed, so this is the embed form of the same verified place. */
   mapEmbedUrl?: string;
   openingHours?: OpeningHoursSpec[];
   hoursLabel?: string;
   sameAs?: string[];
 };
 
+const maduraiGbpUrl =
+  "https://www.google.com/maps/place/Christ+Holidays+and+Travels+Pvt+Ltd/data=!4m2!3m1!1s0x0:0xc10ffbcef70d80a8";
+
 export const officeProfiles: Record<Branch["id"], OfficeProfile> = {
   salem: {},
-  madurai: {},
+  madurai: {
+    name: "Christ Holidays and Travels Pvt Ltd",
+    streetAddress: "135, Munichalai Road",
+    addressLocality: "Madurai",
+    addressRegion: "Tamil Nadu",
+    postalCode: "625009",
+    addressCountry: "IN",
+    latitude: 9.9201851,
+    longitude: 78.1289262,
+    mapUrl: maduraiGbpUrl,
+    mapEmbedUrl: "https://maps.google.com/maps?q=9.9201851,78.1289262&z=16&output=embed",
+    hoursLabel: "Monday–Saturday 10:00–20:00, Sunday 10:00–15:00",
+    openingHours: [
+      {
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "20:00",
+      },
+      {
+        dayOfWeek: ["Sunday"],
+        opens: "10:00",
+        closes: "15:00",
+      },
+    ],
+  },
   thoothukudi: {},
 };
 
