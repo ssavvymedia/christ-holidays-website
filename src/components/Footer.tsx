@@ -49,30 +49,36 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Explore</h2>
+            <p className="mb-4 text-base font-semibold">Explore</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/domestic-tour-packages" className="hover:text-yellow">Domestic Tours</Link></li>
               <li><Link href="/international-tour-packages" className="hover:text-yellow">International Tours</Link></li>
               <li><Link href="/destinations" className="hover:text-yellow">Destinations</Link></li>
               <li><Link href="/tour-packages" className="hover:text-yellow">Sample Packages</Link></li>
               <li><Link href="/travel-experiences/honeymoon-packages" className="hover:text-yellow">Honeymoon Packages</Link></li>
+              <li><Link href="/travel-experiences/family-holidays" className="hover:text-yellow">Family Holidays</Link></li>
               <li><Link href="/travel-experiences/group-tours" className="hover:text-yellow">Group Tours</Link></li>
               <li><Link href="/travel-experiences/corporate-tours" className="hover:text-yellow">Corporate Tours</Link></li>
               <li><Link href="/faq" className="hover:text-yellow">FAQs</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Destinations</h2>
+            <p className="mb-4 text-base font-semibold">Destinations</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/domestic-tour-packages/south-india/kerala" className="hover:text-yellow">Kerala</Link></li>
               <li><Link href="/domestic-tour-packages/north-india/kashmir" className="hover:text-yellow">Kashmir</Link></li>
               <li><Link href="/international-tour-packages/middle-east/dubai" className="hover:text-yellow">Dubai</Link></li>
               <li><Link href="/international-tour-packages/asia" className="hover:text-yellow">Singapore, Bali and Thailand</Link></li>
               <li><Link href="/international-tour-packages/europe" className="hover:text-yellow">Europe</Link></li>
+              <li><Link href="/domestic-tour-packages/south-india/munnar" className="hover:text-yellow">Munnar</Link></li>
+              <li><Link href="/domestic-tour-packages/south-india/coorg" className="hover:text-yellow">Coorg</Link></li>
+              <li><Link href="/domestic-tour-packages/north-india/manali" className="hover:text-yellow">Manali</Link></li>
+              <li><Link href="/domestic-tour-packages/north-india/rajasthan" className="hover:text-yellow">Rajasthan</Link></li>
+              <li><Link href="/domestic-tour-packages/islands/andaman" className="hover:text-yellow">Andaman</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Travel Services</h2>
+            <p className="mb-4 text-base font-semibold">Travel Services</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/travel-services#visa" className="hover:text-yellow">Visa Assistance</Link></li>
               <li><Link href="/travel-services#flights" className="hover:text-yellow">Flight Booking</Link></li>
@@ -81,7 +87,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Company</h2>
+            <p className="mb-4 text-base font-semibold">Company</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/about" className="hover:text-yellow">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-yellow">Contact Us</Link></li>

@@ -3,15 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import TripForm from "@/components/TripForm";
 import Reveal from "@/components/Reveal";
-import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/icons";
 import DestinationExplorer, { type Destination } from "@/components/home/DestinationExplorer";
 import FaqAccordion from "@/components/home/FaqAccordion";
-import { faqLd, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { branches, EMAIL, faqs, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Christ Holidays & Travels | Holiday Packages from Salem, Madurai and Tuticorin",
+  title: "Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
   description:
     "Plan domestic and international holidays with Christ Holidays & Travels, a travel agency in Salem, Madurai and Thoothukudi (Tuticorin). Honeymoons, group and corporate tours, flights, hotels and visa support. Enquire for the price.",
   path: "/",
@@ -115,7 +114,7 @@ const honeymoons = [
 
 const tripStyles = [
   { title: "Group Tours", text: "Travel with family or friends. Share the group size, destination and dates and the team will suggest an itinerary.", href: "/travel-experiences/group-tours", image: "/assets/home/singapore.jpg", alt: "Singapore waterfront, used for group trip planning" },
-  { title: "Family Holidays", text: "Trips paced for parents and children, with stays and sightseeing agreed before booking.", href: "/travel-experiences/group-tours", image: "/assets/home/goa.jpg", alt: "A Goa beach, a common family holiday setting" },
+  { title: "Family Holidays", text: "Trips paced for parents and children, with stays and sightseeing agreed before booking.", href: "/travel-experiences/family-holidays", image: "/assets/home/goa.jpg", alt: "A Goa beach, a common family holiday setting" },
   { title: "Corporate Travel", text: "Offsites and team movements with coordinated stays, transfers and one point of contact.", href: "/travel-experiences/corporate-tours", image: "/assets/home/dubai.jpg", alt: "Dubai skyline, a city used for some corporate trips" },
 ];
 
@@ -142,7 +141,6 @@ const polaroids = [
 export default function Home() {
   return (
     <div className="bg-white">
-      <JsonLd data={faqLd(faqs)} />
       <section className="relative isolate">
         <div className="relative min-h-[34rem] overflow-hidden lg:min-h-[38rem]">
           <Image
@@ -159,14 +157,14 @@ export default function Home() {
           <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pt-16 lg:pb-20">
             <div>
               <h1 className="text-[2.35rem] leading-[1.1] font-extrabold tracking-tight text-navy sm:text-5xl lg:text-[3.4rem]">
-                Plan Your
+                Tour Packages from{" "}
                 <br />
-                <span className="mark">Next Holiday</span>
+                <span className="mark">Salem, Madurai</span>{" "}
                 <br />
-                with Experts
+                &amp; Tuticorin
               </h1>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed font-medium text-navy/80">
-                Domestic and international holidays from our Salem, Madurai and Tuticorin offices. Honeymoons, group tours, flights and visa support. Enquire for the price.
+                Plan your next holiday with experts. Domestic and international tours from our Salem, Madurai and Tuticorin offices, plus honeymoons, family and group trips, flights and visa support.
               </p>
               <a
                 href={whatsappLink("Hello Christ Holidays, I want instant trip plans.")}
@@ -190,7 +188,7 @@ export default function Home() {
                   key={card.name}
                   className={`absolute w-[8.5rem] bg-white p-1.5 pb-7 shadow-[0_14px_30px_rgba(1,38,107,0.22)] transition duration-300 hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_18px_36px_rgba(1,38,107,0.28)] sm:w-40 ${card.className}`}
                 >
-                  <Image src={card.src} alt={card.alt} width={240} height={180} className="h-28 w-full object-cover sm:h-32" />
+                  <Image src={card.src} alt={card.alt} width={240} height={180} sizes="160px" className="h-28 w-full object-cover sm:h-32" />
                   <p className="absolute right-0 bottom-1.5 left-0 text-center text-[11px] font-semibold text-navy">{card.name}</p>
                 </div>
               ))}
