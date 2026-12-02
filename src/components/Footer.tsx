@@ -98,6 +98,17 @@ export default function Footer() {
           <div>
             <p>&copy; {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.</p>
             <p className="mt-1">Prices are shared after you enquire. This website does not show confirmed fares.</p>
+            <p className="mt-1">
+              Powered and designed by{" "}
+              <a
+                href="https://www.staticsavvymedia.com/"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-yellow hover:underline"
+              >
+                Static Savvy Media
+              </a>
+            </p>
           </div>
           <a
             href={whatsappLink("Hello Christ Holidays, I would like to plan a trip.")}
