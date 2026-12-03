@@ -196,7 +196,7 @@ export const packages: Package[] = [
     imageAlt: "Turquoise water and a sandy Maldives shoreline",
     destinationPath: "/international-tour-packages/asia/maldives",
     overview:
-      "A sample island stay. Resort level, meal plan and the transfer from Malé change the price, so nothing is listed as a fixed fare. Enquire with your dates.",
+      "A sample island stay. Resort level, meal plan and the transfer from Malé are set in the written quote.",
     itinerary: [
       { day: 1, title: "Arrive in Malé", description: "Meet the resort transfer by speedboat or domestic flight, as quoted." },
       { day: 2, title: "Island day", description: "Time at the resort. Water activities are optional." },

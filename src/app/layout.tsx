@@ -25,12 +25,12 @@ const jakarta = Plus_Jakarta_Sans({
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-6KYT5MDJXE";
 
 const description =
-  "Christ Holidays & Travels plans domestic and international holidays from Salem, Madurai and Thoothukudi (Tuticorin), Tamil Nadu. Enquire for package prices, honeymoons, group and corporate tours, flights, hotels and visa support.";
+  "Christ Holidays & Travels plans domestic & international tours, honeymoons, group trips, flights and visas from Salem, Madurai and Thoothukudi. Get a quote";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Holiday Packages from Salem, Madurai and Tuticorin`,
+    default: "Travel Agency & Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
     template: `%s | ${SITE_NAME}`,
   },
   description,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Holiday Packages from Salem, Madurai and Tuticorin`,
+    title: "Travel Agency & Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
     description,
     images: [
       {
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Holiday Packages from Salem, Madurai and Tuticorin`,
+    title: "Travel Agency & Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
     description,
     images: ["/og.png"],
   },
@@ -88,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white pb-14 text-slate-900 font-sans md:pb-0">
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">

@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us: Salem, Madurai & Tuticorin Offices",
-  description: "Contact the Christ Holidays & Travels offices in Salem, Madurai and Thoothukudi (Tuticorin). Call, WhatsApp +91 96298 79026, or email christholidaystravels@gmail.com.",
+  description: "Madurai office: 135, Munichalai Road, Madurai 625009. Call Salem, Madurai or Thoothukudi, or WhatsApp +91 96298 79026.",
   path: "/contact",
 });
 
@@ -39,6 +39,20 @@ export default function ContactPage() {
                       {branch.display}
                     </a>
                   </p>
+                  {branch.streetAddress && (
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                      {branch.gbpName ? `${branch.gbpName}, ` : ""}
+                      {branch.streetAddress}, {branch.city} {branch.postalCode}
+                    </p>
+                  )}
+                  {branch.hours && <p className="mt-1 text-sm text-slate-700">{branch.hours}</p>}
+                  {branch.mapUrl && (
+                    <p className="mt-1">
+                      <a href={branch.mapUrl} className="text-sm font-semibold text-navy underline">
+                        Google Maps
+                      </a>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -55,7 +69,7 @@ export default function ContactPage() {
               </a>
             </p>
             <p className="mt-4 text-sm leading-relaxed text-slate-700">
-              Street addresses are not listed on this website. When you want to visit Salem, Madurai or Thoothukudi, call that office and ask for directions.
+              The Madurai office is at 135, Munichalai Road, Madurai 625009. Salem and Thoothukudi do not have a confirmed street address on this website yet. Call or WhatsApp those branches and the team will explain how to visit.
             </p>
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-[0_16px_40px_rgba(1,38,107,0.08)] ring-1 ring-slate-100 sm:p-8">

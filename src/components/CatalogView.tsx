@@ -1,12 +1,31 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import DepartingFrom from "@/components/DepartingFrom";
 import EnquiryBand from "@/components/EnquiryBand";
 import FaqAccordion from "@/components/home/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import OfficeCards from "@/components/OfficeCards";
 import type { Card, PageContent } from "@/lib/content";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
+import { QUOTE_NOTE } from "@/lib/site";
+
+const destinationHubs = new Set([
+  "/domestic-tour-packages",
+  "/domestic-tour-packages/south-india",
+  "/domestic-tour-packages/north-india",
+  "/domestic-tour-packages/islands",
+  "/international-tour-packages",
+  "/international-tour-packages/asia",
+  "/international-tour-packages/middle-east",
+]);
+
+function showDeparting(path: string) {
+  const domestic = path.startsWith("/domestic-tour-packages/");
+  const international = path.startsWith("/international-tour-packages/");
+  return (domestic || international) && !destinationHubs.has(path);
+}
 
 function Cards({ cards }: { cards: Card[] }) {
   return (
@@ -35,7 +54,7 @@ function Cards({ cards }: { cards: Card[] }) {
   );
 }
 
-export default function CatalogView({ page }: { page: PageContent }) {
+export default function CatalogView({ page, insert }: { page: PageContent; insert?: ReactNode }) {
   return (
     <article className="bg-white">
       <JsonLd data={breadcrumbLd(page.crumbs)} />
@@ -90,6 +109,9 @@ export default function CatalogView({ page }: { page: PageContent }) {
         </section>
       ))}
 
+      {showDeparting(page.path) && <DepartingFrom />}
+      {insert}
+
       {page.faqs && page.faqs.length > 0 && (
         <section className="bg-sky/40 py-14">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -108,11 +130,15 @@ export default function CatalogView({ page }: { page: PageContent }) {
         </section>
       )}
 
+      {page.quoteNote && (
+        <p className="mx-auto max-w-3xl px-4 pt-10 text-center text-sm font-semibold text-navy sm:px-6">{QUOTE_NOTE}</p>
+      )}
       <OfficeCards />
       <EnquiryBand
         title="Enquire for price"
         text="Share your dates and group size. The Salem, Madurai or Thoothukudi team will reply with an outline and a quote."
         message={page.whatsapp}
+        phones={page.phones}
       />
     </article>
   );

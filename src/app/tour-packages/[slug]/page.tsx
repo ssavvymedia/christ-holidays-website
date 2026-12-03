@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import PageIntro from "@/components/PageIntro";
 import { packages } from "@/data/packages";
 import { pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { QUOTE_NOTE, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return packages.map((pkg) => ({ slug: pkg.slug }));
@@ -59,11 +59,11 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
   return (
     <article>
       <JsonLd data={trip} />
-      <PageIntro crumbs={crumbs} eyebrow={pkg.region} title={pkg.title} intro={`${pkg.destination} · ${pkg.duration}. This is a sample outline. Enquire for the price.`} />
+      <PageIntro crumbs={crumbs} eyebrow={pkg.region} title={pkg.title} intro={`${pkg.destination} · ${pkg.duration}. This is a sample outline.`} />
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <Image src={pkg.image} alt={pkg.imageAlt} width={1200} height={700} priority sizes="(min-width: 1024px) 960px, 100vw" className="h-72 w-full rounded-3xl object-cover sm:h-96" />
         <p className="mt-8 text-lg leading-relaxed text-slate-700">{pkg.overview}</p>
-        <p className="mt-4 text-xl font-extrabold text-navy">Enquire for price</p>
+        <p className="mt-4 font-semibold text-navy">{QUOTE_NOTE}</p>
         <p className="mt-2 text-sm text-slate-700">
           The destination page is{" "}
           <Link href={pkg.destinationPath} className="font-semibold text-navy underline">
@@ -80,7 +80,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
         </ul>
 
         <h2 className="mt-10 text-2xl font-extrabold text-navy">Sample outline</h2>
-        <p className="mt-3 text-slate-700">Days move if ferries, flights or your own preferences change. The quote is the version that gets booked.</p>
+        <p className="mt-3 text-slate-700">Days move if ferries, flights or your own preferences change.</p>
         <ol className="mt-6 space-y-5">
           {pkg.itinerary.map((day) => (
             <li key={day.day} className="border-l-4 border-yellow pl-4">

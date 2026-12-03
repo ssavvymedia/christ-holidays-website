@@ -54,7 +54,6 @@ export default function Header() {
                   src="/assets/logo.png"
                   alt="Christ Holiday's & Travels Pvt Ltd — Your Travel Designer"
                   fill
-                  priority
                   sizes="168px"
                   className="object-contain object-left"
                 />

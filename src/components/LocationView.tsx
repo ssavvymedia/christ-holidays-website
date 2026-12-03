@@ -2,30 +2,32 @@ import Link from "next/link";
 import EnquiryBand from "@/components/EnquiryBand";
 import JsonLd from "@/components/JsonLd";
 import OfficeCards from "@/components/OfficeCards";
+import OfficeDetails from "@/components/OfficeDetails";
 import PageIntro from "@/components/PageIntro";
 import { locationLd } from "@/lib/seo";
-import { branches, type Branch } from "@/lib/site";
+import { branches, QUOTE_NOTE, type Branch } from "@/lib/site";
 
 const copy: Record<Branch["id"], { intro: string; body: string[] }> = {
   salem: {
     intro: "Salem is the head office of Christ Holidays & Travels, and the number used for WhatsApp.",
     body: [
       "Call +91 96298 79026 or message the same number on WhatsApp to ask about a domestic or international holiday, a honeymoon, a group trip or a corporate movement.",
-      "The Salem team can also talk through flights, hotels and visa steps. A street address is not published here. Ask when you want to visit, and the office will explain how.",
+      "The Salem team can also talk through flights, hotels and visa steps.",
     ],
   },
   madurai: {
     intro: "The Madurai branch is a local number for travellers who would rather speak to someone in the city.",
     body: [
       "Call +91 63743 95526 for holiday planning. WhatsApp messages still go to the Salem head-office number, +91 96298 79026, unless you prefer to stay on the phone with Madurai.",
-      "The same kinds of trips are discussed here as at the other offices: domestic and international holidays, honeymoons, groups and company travel. The street address is shared when you fix a visit.",
+      "The same kinds of trips are discussed here as at the other offices: domestic and international holidays, honeymoons, groups and company travel.",
     ],
   },
   thoothukudi: {
     intro: "The Thoothukudi office serves Tuticorin. Both names refer to this branch.",
     body: [
       "Call +91 77081 04235 to plan a holiday with the Thoothukudi team. WhatsApp for the company is the Salem number, +91 96298 79026.",
-      "Travellers in the port city use this office for the same enquiries as Salem and Madurai. No street address is listed on the website. Call and the team will tell you how to visit.",
+      "Travellers in the port city use this office for the same enquiries as Salem and Madurai: domestic and international holidays, honeymoons, groups, corporate trips, flights, hotels and visa guidance.",
+      QUOTE_NOTE,
     ],
   },
 };
@@ -68,6 +70,7 @@ export default function LocationView({ id }: { id: Branch["id"] }) {
                 christholidaystravels@gmail.com
               </a>
             </p>
+            <OfficeDetails id={id} embedded />
             <p>Ask about domestic tours, international tours, honeymoons, group tours, corporate trips, flights, hotels or visa guidance. Enquire for the price.</p>
           </div>
           <aside className="rounded-3xl bg-sky/70 p-6 ring-1 ring-slate-100">

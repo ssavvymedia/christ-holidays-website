@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import LocationView from "@/components/LocationView";
-import { pageMetadata } from "@/lib/seo";
+import CatalogView from "@/components/CatalogView";
+import JsonLd from "@/components/JsonLd";
+import OfficeDetails from "@/components/OfficeDetails";
+import { salemLocation } from "@/data/location-pages";
+import { locationLd, pageMetadata } from "@/lib/seo";
+import { branches } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Salem Travel Agency Office",
-  description: "Christ Holidays & Travels head office in Salem, Tamil Nadu. Call or WhatsApp +91 96298 79026. Enquire for holiday prices. The street address is shared when you visit.",
-  path: "/locations/salem",
-});
+const branch = branches.find((item) => item.id === "salem");
+
+export const metadata: Metadata = pageMetadata(salemLocation);
 
 export default function SalemPage() {
-  return <LocationView id="salem" />;
+  if (!branch) return null;
+  return (
+    <>
+      <JsonLd data={locationLd(branch)} />
+      <CatalogView page={salemLocation} insert={<OfficeDetails id="salem" />} />
+    </>
+  );
 }
