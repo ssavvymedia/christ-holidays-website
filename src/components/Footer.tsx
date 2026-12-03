@@ -49,7 +49,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Explore</h2>
+            <p className="mb-4 text-base font-semibold">Explore</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/domestic-tour-packages" className="hover:text-yellow">Domestic Tours</Link></li>
               <li><Link href="/international-tour-packages" className="hover:text-yellow">International Tours</Link></li>
@@ -60,6 +60,7 @@ export default function Footer() {
               <li><Link href="/international-tour-packages-from-salem" className="hover:text-yellow">International from Salem</Link></li>
               <li><Link href="/international-tour-packages-from-madurai" className="hover:text-yellow">International from Madurai</Link></li>
               <li><Link href="/travel-experiences/honeymoon-packages" className="hover:text-yellow">Honeymoon Packages</Link></li>
+              <li><Link href="/travel-experiences/family-holidays" className="hover:text-yellow">Family Holidays</Link></li>
               <li><Link href="/travel-experiences/group-tours" className="hover:text-yellow">Group Tours</Link></li>
               <li><Link href="/travel-experiences/pilgrimage-tours" className="hover:text-yellow">Pilgrimage Tours</Link></li>
               <li><Link href="/travel-experiences/corporate-tours" className="hover:text-yellow">Corporate Tours</Link></li>
@@ -67,17 +68,22 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Destinations</h2>
+            <p className="mb-4 text-base font-semibold">Destinations</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/domestic-tour-packages/south-india/kerala" className="hover:text-yellow">Kerala</Link></li>
               <li><Link href="/domestic-tour-packages/north-india/kashmir" className="hover:text-yellow">Kashmir</Link></li>
               <li><Link href="/international-tour-packages/middle-east/dubai" className="hover:text-yellow">Dubai</Link></li>
               <li><Link href="/international-tour-packages/asia" className="hover:text-yellow">Singapore, Bali and Thailand</Link></li>
               <li><Link href="/international-tour-packages/europe" className="hover:text-yellow">Europe</Link></li>
+              <li><Link href="/domestic-tour-packages/south-india/munnar" className="hover:text-yellow">Munnar</Link></li>
+              <li><Link href="/domestic-tour-packages/south-india/coorg" className="hover:text-yellow">Coorg</Link></li>
+              <li><Link href="/domestic-tour-packages/north-india/manali" className="hover:text-yellow">Manali</Link></li>
+              <li><Link href="/domestic-tour-packages/north-india/rajasthan" className="hover:text-yellow">Rajasthan</Link></li>
+              <li><Link href="/domestic-tour-packages/islands/andaman" className="hover:text-yellow">Andaman</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Travel Services</h2>
+            <p className="mb-4 text-base font-semibold">Travel Services</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/travel-services/visa-assistance" className="hover:text-yellow">Visa Assistance</Link></li>
               <li><Link href="/travel-services/flight-booking" className="hover:text-yellow">Flight Booking</Link></li>
@@ -87,7 +93,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 text-base font-semibold">Company</h2>
+            <p className="mb-4 text-base font-semibold">Company</p>
             <ul className="space-y-2 text-sm text-blue-100">
               <li><Link href="/about" className="hover:text-yellow">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-yellow">Contact Us</Link></li>
@@ -104,6 +110,17 @@ export default function Footer() {
           <div>
             <p>&copy; {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.</p>
             <p className="mt-1">Prices are shared after you enquire. This website does not show confirmed fares.</p>
+            <p className="mt-1">
+              Powered and designed by{" "}
+              <a
+                href="https://www.staticsavvymedia.com/"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-yellow hover:underline"
+              >
+                Static Savvy Media
+              </a>
+            </p>
           </div>
           <a
             href={whatsappLink("Hello Christ Holidays, I would like to plan a trip.")}

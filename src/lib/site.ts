@@ -15,6 +15,15 @@ export const founder = {
   previous: ["Country Club", "Club Mahindra", "Sterling Holidays", "Radisson Hotel Group"],
 } as const;
 
+export type OpeningHoursSpec = {
+  /** Schema.org day names, for example "Monday" or "https://schema.org/Monday". */
+  dayOfWeek: string[];
+  /** 24-hour time, for example "09:30". */
+  opens: string;
+  /** 24-hour time, for example "18:30". */
+  closes: string;
+};
+
 export type Branch = {
   id: "salem" | "madurai" | "thoothukudi";
   city: string;
@@ -26,15 +35,14 @@ export type Branch = {
   phone: string;
   path: string;
   headOffice?: boolean;
-};
-
-export type OpeningHoursSpec = {
-  /** Schema.org day names, for example "Monday" or "https://schema.org/Monday". */
-  dayOfWeek: string[];
-  /** 24-hour time, for example "09:30". */
-  opens: string;
-  /** 24-hour time, for example "18:30". */
-  closes: string;
+  /** Google Business Profile name, when confirmed. */
+  gbpName?: string;
+  streetAddress?: string;
+  postalCode?: string;
+  /** Visitor-facing hours, for example "Mon–Sat 10:00–20:00, Sun 10:00–15:00". */
+  hours?: string;
+  openingHours?: OpeningHoursSpec[];
+  mapUrl?: string;
 };
 
 /**
@@ -132,6 +140,23 @@ export const branches: readonly Branch[] = [
     tel: "tel:+916374395526",
     phone: "+916374395526",
     path: "/locations/madurai",
+    gbpName: "Christ Holidays and Travels Pvt Ltd",
+    streetAddress: "135, Munichalai Road",
+    postalCode: "625009",
+    hours: "Mon–Sat 10:00–20:00, Sun 10:00–15:00",
+    mapUrl: maduraiGbpUrl,
+    openingHours: [
+      {
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "20:00",
+      },
+      {
+        dayOfWeek: ["Sunday"],
+        opens: "10:00",
+        closes: "15:00",
+      },
+    ],
   },
   {
     id: "thoothukudi",
@@ -191,8 +216,9 @@ export const mainNav: NavItem[] = [
   { href: "/travel-experiences/honeymoon-packages", label: "Honeymoon" },
   {
     href: "/travel-experiences/group-tours",
-    label: "Groups",
+    label: "Family & Groups",
     children: [
+      { href: "/travel-experiences/family-holidays", label: "Family Holidays" },
       { href: "/travel-experiences/group-tours", label: "Group Tours" },
       { href: "/travel-experiences/pilgrimage-tours", label: "Pilgrimage Tours" },
       { href: "/travel-experiences/corporate-tours", label: "Corporate Tours" },
@@ -261,8 +287,8 @@ export const faqs: Faq[] = [
       "This website does not take card payments. Any advance, balance date and cancellation terms are written in the quotation, because they depend on the hotels, airlines and other suppliers for that trip.",
   },
   {
-    question: "How do I visit an office?",
+    question: "Do you have a published street address?",
     answer:
-      "Call or WhatsApp the Salem, Madurai or Thoothukudi team and they will explain how to visit or continue the enquiry by phone.",
+      "The Madurai office, Christ Holidays and Travels Pvt Ltd, is at 135, Munichalai Road, Madurai 625009. It is open Monday to Saturday 10:00–20:00 and Sunday 10:00–15:00. Salem and Thoothukudi do not have a confirmed street address on this website yet. Call or WhatsApp those branches and the team will explain how to visit.",
   },
 ];

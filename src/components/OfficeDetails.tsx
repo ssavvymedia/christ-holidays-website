@@ -8,18 +8,20 @@ function hoursText(profile: OfficeProfile) {
     .join("; ");
 }
 
-function visitInfo(profile: OfficeProfile, city: string) {
-  const showAddress = Boolean(profile.streetAddress || profile.postalCode);
-  const hours = hoursText(profile);
-  const address = [profile.streetAddress, city, profile.postalCode, "Tamil Nadu"].filter(Boolean).join(", ");
-  return { showAddress, hours, address, mapUrl: profile.mapUrl, mapEmbedUrl: profile.mapEmbedUrl };
+function visitInfo(profile: OfficeProfile, branch: { city: string; streetAddress?: string; postalCode?: string; hours?: string; mapUrl?: string }) {
+  const streetAddress = branch.streetAddress ?? profile.streetAddress;
+  const postalCode = branch.postalCode ?? profile.postalCode;
+  const showAddress = Boolean(streetAddress || postalCode);
+  const hours = branch.hours ?? hoursText(profile);
+  const address = [streetAddress, branch.city, postalCode, "Tamil Nadu"].filter(Boolean).join(", ");
+  return { showAddress, hours, address, mapUrl: branch.mapUrl ?? profile.mapUrl, mapEmbedUrl: profile.mapEmbedUrl };
 }
 
 export default function OfficeDetails({ id, embedded = false }: { id: Branch["id"]; embedded?: boolean }) {
   const branch = branches.find((item) => item.id === id);
   if (!branch) return null;
   const profile = officeProfiles[id];
-  const visit = visitInfo(profile, branch.city);
+  const visit = visitInfo(profile, branch);
   const hasVisitInfo = visit.showAddress || Boolean(visit.hours) || Boolean(visit.mapUrl) || Boolean(visit.mapEmbedUrl);
   if (embedded && !hasVisitInfo) return null;
 

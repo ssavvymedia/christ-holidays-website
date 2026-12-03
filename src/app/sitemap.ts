@@ -3,6 +3,9 @@ import { pages } from "@/data/catalog";
 import { packages } from "@/data/packages";
 import { SITE_URL } from "@/lib/site";
 
+// No lastModified: stamping every URL with the build time tells search engines
+// that all pages changed on every deploy, so they learn to ignore the field.
+// Add a real per-page date here once content carries an "updated" field.
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
@@ -36,8 +39,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return unique.map((path) => ({
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path.split("/").length > 3 ? 0.6 : 0.8,
   }));
 }

@@ -93,12 +93,14 @@ export function faqLd(items: PageFaq[]) {
 }
 
 function postalAddress(branch: Branch, profile: OfficeProfile) {
+  const streetAddress = branch.streetAddress ?? profile.streetAddress;
+  const postalCode = branch.postalCode ?? profile.postalCode;
   return {
     "@type": "PostalAddress",
-    ...(profile.streetAddress ? { streetAddress: profile.streetAddress } : {}),
+    ...(streetAddress ? { streetAddress } : {}),
     addressLocality: profile.addressLocality ?? branch.city,
     addressRegion: profile.addressRegion ?? "Tamil Nadu",
-    ...(profile.postalCode ? { postalCode: profile.postalCode } : {}),
+    ...(postalCode ? { postalCode } : {}),
     addressCountry: profile.addressCountry ?? "IN",
   };
 }
@@ -106,9 +108,14 @@ function postalAddress(branch: Branch, profile: OfficeProfile) {
 function officeNode(branch: Branch) {
   const profile = officeProfiles[branch.id];
   const name =
+    branch.gbpName ??
     profile.name ??
     (branch.alsoKnownAs ? `${SITE_NAME} — ${branch.city} (${branch.alsoKnownAs})` : `${SITE_NAME} — ${branch.city}`);
-  const hasGeo = typeof profile.latitude === "number" && typeof profile.longitude === "number";
+  const latitude = profile.latitude;
+  const longitude = profile.longitude;
+  const hasGeo = typeof latitude === "number" && typeof longitude === "number";
+  const openingHours = branch.openingHours ?? profile.openingHours;
+  const mapUrl = branch.mapUrl ?? profile.mapUrl;
   return {
     "@type": ["TravelAgency", "LocalBusiness"],
     "@id": `${SITE_URL}/#${branch.id}`,
@@ -122,14 +129,14 @@ function officeNode(branch: Branch) {
       ? {
           geo: {
             "@type": "GeoCoordinates",
-            latitude: profile.latitude,
-            longitude: profile.longitude,
+            latitude,
+            longitude,
           },
         }
       : {}),
-    ...(profile.openingHours?.length
+    ...(openingHours?.length
       ? {
-          openingHoursSpecification: profile.openingHours.map((hours) => ({
+          openingHoursSpecification: openingHours.map((hours) => ({
             "@type": "OpeningHoursSpecification",
             dayOfWeek: hours.dayOfWeek,
             opens: hours.opens,
@@ -137,7 +144,7 @@ function officeNode(branch: Branch) {
           })),
         }
       : {}),
-    ...(profile.mapUrl ? { hasMap: profile.mapUrl } : {}),
+    ...(mapUrl ? { hasMap: mapUrl } : {}),
     ...(profile.sameAs?.length ? { sameAs: profile.sameAs } : {}),
     areaServed: [
       { "@type": "City", name: branch.city },

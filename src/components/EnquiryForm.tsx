@@ -1,7 +1,16 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/site";
+
+// Accepts Indian and international numbers: 10–15 digits, optional +, spaces or hyphens.
+const PHONE_PATTERN = /^\+?[0-9][0-9\s-]{8,18}[0-9]$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function phoneDigits(value: string) {
+  return value.replace(/\D/g, "").length;
+}
 
 const field =
   "mt-1 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-navy shadow-sm outline-none placeholder:text-slate-500 focus:border-navy focus:ring-2 focus:ring-navy/15";
@@ -27,7 +36,17 @@ export default function EnquiryForm({
       setError("Enter your name and phone number so the team can reply.");
       return;
     }
+    const digits = phoneDigits(phone);
+    if (!PHONE_PATTERN.test(phone.trim()) || digits < 10 || digits > 15) {
+      setError("Enter a valid phone number, for example +91 96298 79026.");
+      return;
+    }
+    if (email.trim() && !EMAIL_PATTERN.test(email.trim())) {
+      setError("Check the email address, or leave it empty.");
+      return;
+    }
     setError("");
+    trackEvent("generate_lead", { form: "enquiry", destination: destination.trim() || undefined });
     const text = [
       "Hello Christ Holidays, I would like to enquire about a trip.",
       `Name: ${name.trim()}`,
@@ -56,7 +75,7 @@ export default function EnquiryForm({
         <label htmlFor="enquiry-phone" className="text-sm font-semibold text-navy">
           Phone number
         </label>
-        <input id="enquiry-phone" name="phone" type="tel" autoComplete="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} className={field} />
+        <input id="enquiry-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} className={field} />
       </div>
       <div>
         <label htmlFor="enquiry-email" className="text-sm font-semibold text-navy">

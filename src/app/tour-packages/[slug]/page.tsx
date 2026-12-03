@@ -9,22 +9,6 @@ import { packages } from "@/data/packages";
 import { pageMetadata } from "@/lib/seo";
 import { QUOTE_NOTE, SITE_URL } from "@/lib/site";
 
-const packageMeta: Record<string, string> = {
-  "dubai-5-days-4-nights": "Sample Dubai tour from Salem and Madurai: city stay, landmarks and an optional desert outing. Christ Holidays confirms the quote.",
-  "singapore-4-days-3-nights": "Sample Singapore tour from Salem and Madurai. Sentosa and the night safari are optional. Christ Holidays confirms the quote.",
-  "kashmir-6-days-5-nights": "Sample Kashmir tour from Salem and Madurai: Srinagar, Gulmarg and Pahalgam. Houseboat nights depend on the quote.",
-  "bali-5-days-4-nights": "Sample Bali tour from Salem and Madurai: a beach stay and a cultural day. Christ Holidays confirms the quote.",
-  "kerala-5-days-4-nights": "Sample Kerala tour from Salem and Madurai: Kochi, Munnar and Alleppey. Christ Holidays confirms the route in writing.",
-  "thailand-5-days-4-nights": "Sample Thailand tour from Salem and Madurai: Bangkok and Pattaya, or Phuket. Christ Holidays confirms the quote.",
-  "maldives-5-days-4-nights": "Sample Maldives stay from Salem and Madurai. Resort, meals and the Malé transfer are confirmed in the quote.",
-  "andaman-6-days-5-nights": "Sample Andaman tour from Salem and Madurai: Port Blair, Havelock and Neil Island. Ferry days can move.",
-  "goa-4-days-3-nights": "Sample Goa tour from Salem and Madurai. Choose North or South Goa. Christ Holidays confirms the quote.",
-  "ooty-3-days-2-nights": "Sample Ooty tour from Salem and Madurai, with Coonoor if you want it. Christ Holidays confirms the pickup.",
-  "malaysia-5-days-4-nights": "Sample Malaysia tour from Salem and Madurai: Kuala Lumpur, with Langkawi or Penang if you add them.",
-  "sri-lanka-6-days-5-nights": "Sample Sri Lanka tour from Salem and Madurai: cultural triangle, Kandy, tea country and a beach.",
-  "europe-multi-city": "Europe tours from Salem and Madurai, built around the cities and dates you choose. Christ Holidays quotes in writing.",
-};
-
 export function generateStaticParams() {
   return packages.map((pkg) => ({ slug: pkg.slug }));
 }
@@ -33,9 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const pkg = packages.find((item) => item.slug === slug);
   if (!pkg) return {};
+  // Titled as an itinerary so these sample pages do not compete with the
+  // destination pages that target "{destination} tour packages".
+  const length = pkg.duration.includes("Days") ? pkg.duration.replace(" / ", " ") : "Multi-City";
   return pageMetadata({
-    title: `${pkg.title} (${pkg.duration})`,
-    description: packageMeta[pkg.slug] ?? pkg.overview,
+    title: `${pkg.destination} ${length} Itinerary (Sample Plan)`,
+    description: pkg.metaDescription,
     path: `/tour-packages/${pkg.slug}`,
   });
 }

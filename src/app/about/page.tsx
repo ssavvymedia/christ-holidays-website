@@ -8,7 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About us",
+  title: "About Us: Founder Dr. B. Absal Sherif",
   description:
     "Founded in 2017 by Dr. B. Absal Sherif, in travel since 2008. Christ Holidays & Travels serves Salem, Madurai and Thoothukudi.",
   path: "/about",

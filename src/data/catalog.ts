@@ -1,4 +1,5 @@
 import type { PageContent, PageFaq } from "@/lib/content";
+import { destinationGuides } from "@/data/destination-guides";
 
 function faqsFor(place: string): PageFaq[] {
   return [
@@ -78,13 +79,14 @@ export const pages = {
           { title: "Munnar", text: "Tea gardens and a cool hill stay.", href: "/domestic-tour-packages/south-india/munnar" },
           { title: "Goa", text: "North or South Goa beach time.", href: "/domestic-tour-packages/south-india/goa" },
           { title: "Ooty", text: "Nilgiri hills, close to our Tamil Nadu offices.", href: "/domestic-tour-packages/south-india/ooty" },
+          { title: "Kodaikanal", text: "Palani hills, a short drive from Madurai.", href: "/domestic-tour-packages/south-india/kodaikanal" },
           { title: "Coorg", text: "Coffee country in Karnataka.", href: "/domestic-tour-packages/south-india/coorg" },
         ],
       },
       {
         heading: "Other South Indian routes",
         paragraphs: [
-          "Madurai, Kanyakumari, Kodaikanal, Mysuru, Hampi, Tirupati and Hyderabad are not given separate package pages. Tell the Salem, Madurai or Thoothukudi office which towns you want and enquire for the price.",
+          "Kodaikanal now has its own page. Madurai as a sightseeing town, Kanyakumari, Mysuru, Hampi, Tirupati and Hyderabad are still planned when you name them. Enquire for the price.",
         ],
       },
     ],
@@ -254,6 +256,37 @@ export const pages = {
       { title: "Coorg", href: "/domestic-tour-packages/south-india/coorg", text: "A Karnataka hill alternative." },
     ],
     whatsapp: "Hello Christ Holidays, I am interested in an Ooty holiday.",
+  },
+  kodaikanal: {
+    path: "/domestic-tour-packages/south-india/kodaikanal",
+    title: "Kodaikanal Tours from Salem & Madurai | Christ Holidays",
+    absolute: true,
+    description: "Kodaikanal hill holidays from Salem, Madurai and Tuticorin. Lakes, viewpoints and a written quote from Christ Holidays.",
+    crumbs: [home, { name: "Domestic Tours", path: "/domestic-tour-packages" }, { name: "South India", path: "/domestic-tour-packages/south-india" }, { name: "Kodaikanal", path: "/domestic-tour-packages/south-india/kodaikanal" }],
+    eyebrow: "Tamil Nadu",
+    h1: "Kodaikanal Tour Packages from Salem and Madurai",
+    image: { src: "/assets/home/ooty.jpg", alt: "Green hill country in Tamil Nadu, shown while planning a Kodaikanal trip" },
+    intro: [
+      "Kodaikanal is a hill station in the Palani hills of Tamil Nadu. Christ Holidays & Travels plans it as a short family break from Madurai, Salem or Thoothukudi, or as a stop before Kerala.",
+      "The lake, Coaker's Walk, Pillar Rocks and Bryant Park are the requests we hear most. There is no published fare on this page.",
+    ],
+    sections: [
+      {
+        heading: "What a Kodai stay can include",
+        bullets: [
+          "A walk or a cycle around Kodaikanal Lake",
+          "Coaker's Walk and the viewpoints, when the mist lifts",
+          "Pillar Rocks, Guna Caves and Pine Forest",
+          "Bryant Park, or a short drive toward Berijam if a permit is available",
+        ],
+      },
+    ],
+    faqs: faqsFor("Kodaikanal"),
+    related: [
+      { title: "Ooty", href: "/domestic-tour-packages/south-india/ooty", text: "The other well-known Tamil Nadu hill station." },
+      { title: "Munnar", href: "/domestic-tour-packages/south-india/munnar", text: "Tea hills across the Kerala border." },
+    ],
+    whatsapp: "Hello Christ Holidays, I am interested in a Kodaikanal holiday.",
   },
   coorg: {
     path: "/domestic-tour-packages/south-india/coorg",
@@ -831,7 +864,7 @@ export const pages = {
   middleEast: {
     path: "/international-tour-packages/middle-east",
     title: "Middle East Tour Packages",
-    description: "Dubai holidays, with Abu Dhabi available as an extra day. Enquire for the price with Christ Holidays & Travels in Salem, Madurai and Thoothukudi.",
+    description: "Middle East holidays from Tamil Nadu: Dubai and Abu Dhabi in detail, with other Gulf cities quoted on request. Planned from Salem, Madurai and Thoothukudi.",
     crumbs: [home, { name: "International Tours", path: "/international-tour-packages" }, { name: "Middle East", path: "/international-tour-packages/middle-east" }],
     eyebrow: "International tours",
     h1: "Middle East Tour Packages",
@@ -1069,6 +1102,75 @@ export const pages = {
     ],
     whatsapp: "Hello Christ Holidays, we are planning a group tour.",
   },
+  familyHolidays: {
+    path: "/travel-experiences/family-holidays",
+    title: "Family Holiday Packages",
+    description: "Family holidays in India and abroad, paced for parents, children and grandparents. Planned by Christ Holidays & Travels in Salem, Madurai and Tuticorin.",
+    crumbs: [home, { name: "Family Holidays", path: "/travel-experiences/family-holidays" }],
+    eyebrow: "For parents and children",
+    h1: "Family Holiday Packages",
+    image: { src: "/assets/home/goa.jpg", alt: "A Goa beach, a common family holiday setting" },
+    intro: [
+      "A family holiday works when the days are not too long, the rooms fit who is travelling, and transfers are arranged before you land. Christ Holidays & Travels plans family trips from Salem, Madurai and Thoothukudi around those three things.",
+      "Tell the team the ages of the children, whether grandparents are coming, and the school holiday dates you have. The outline and the quote are built around that.",
+    ],
+    sections: [
+      {
+        heading: "Family-friendly destinations we plan",
+        cards: [
+          { title: "Singapore", text: "Short city distances, Sentosa, Gardens by the Bay and the zoo and night safari. A common first trip abroad with children.", href: "/international-tour-packages/asia/singapore" },
+          { title: "Dubai", text: "A city stay with theme parks, the aquarium and an optional desert outing for older children.", href: "/international-tour-packages/middle-east/dubai" },
+          { title: "Malaysia", text: "Kuala Lumpur with Genting or Langkawi. Often combined with Singapore.", href: "/international-tour-packages/asia/malaysia" },
+          { title: "Kerala", text: "Munnar hills and a backwater houseboat, with driving time kept sensible for young children.", href: "/domestic-tour-packages/south-india/kerala" },
+          { title: "Ooty", text: "A short trip from Salem or Madurai, with the lake, the gardens and cooler weather.", href: "/domestic-tour-packages/south-india/ooty" },
+          { title: "Goa and Andaman", text: "Beach holidays with calm days. Andaman needs ferry planning, so allow an extra day.", href: "/domestic-tour-packages/islands/andaman" },
+        ],
+      },
+      {
+        heading: "How a family trip is planned",
+        bullets: [
+          "Rooms: family rooms or connecting rooms are requested where the hotel has them",
+          "Pace: one main outing a day, with rest time for younger children",
+          "Transfers: private vehicles sized for the family and the luggage",
+          "Meals: breakfast plans as standard, and vegetarian or Jain needs noted in the request",
+          "Documents: passports for every child on international trips, checked well before the travel date",
+        ],
+      },
+      {
+        heading: "When families usually travel",
+        paragraphs: [
+          "Most enquiries from Tamil Nadu families are for the April and May summer break, the Diwali holidays, and the December Christmas and New Year break. These are busy periods for flights and hotels, so enquiring two to three months ahead gives more choice.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which destinations suit a first family trip abroad?",
+        answer: "Singapore, Dubai and Malaysia are the most common choices for a first international family holiday from Tamil Nadu. Distances inside each are short, attractions for children are easy to reach, and flights connect through Chennai and other South Indian airports.",
+      },
+      {
+        question: "How many days should a family holiday be?",
+        answer: "Four to six days suits most family trips. That allows one main outing a day plus rest time. Combining two countries, such as Singapore and Malaysia, usually needs seven days or more.",
+      },
+      {
+        question: "Can grandparents travel with us?",
+        answer: "Yes. Mention any walking limits, wheelchair needs or diet preferences in the enquiry so hotels, transfers and sightseeing can be chosen to suit them.",
+      },
+      {
+        question: "Do children need their own passport and visa?",
+        answer: "Yes. Every child needs their own passport for international travel, and a visa where the country requires one. The team explains the documents for your destination. The embassy or authority decides each application.",
+      },
+      {
+        question: "How do I get a price for a family holiday?",
+        answer: "Send the destination, dates, number of adults, and the ages of the children on WhatsApp at +91 96298 79026 or through the enquiry form. Child prices depend on age and the hotel's policy, so the quote lists them separately.",
+      },
+    ],
+    related: [
+      { title: "Group tours", href: "/travel-experiences/group-tours", text: "Several families travelling together." },
+      { title: "Visa assistance", href: "/travel-services#visa", text: "Document guidance for every traveller, including children." },
+    ],
+    whatsapp: "Hello Christ Holidays, we are planning a family holiday.",
+  },
   corporate: {
     path: "/travel-experiences/corporate-tours",
     title: "Corporate Tours",
@@ -1121,5 +1223,12 @@ export const pages = {
     whatsapp: "Hello Christ Holidays, we would like a quote for a corporate trip.",
   },
 } satisfies Record<string, PageContent>;
+
+const pageMap = pages as Record<string, PageContent>;
+for (const [key, guide] of Object.entries(destinationGuides)) {
+  const page = pageMap[key];
+  page.sections = [...page.sections, ...guide.sections];
+  page.faqs = guide.faqs;
+}
 
 export type PageId = keyof typeof pages;

@@ -5,6 +5,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import ClickTracker from "@/components/ClickTracker";
+import MobileCtaBar from "@/components/MobileCtaBar";
 import { organizationGraph } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -28,7 +30,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Travel Agency in Salem & Madurai | Christ Holidays & Travels",
+    default: "Travel Agency & Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
     template: `%s | ${SITE_NAME}`,
   },
   description,
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: SITE_NAME,
-    title: "Travel Agency in Salem & Madurai | Christ Holidays & Travels",
+    title: "Travel Agency & Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
     description,
     images: [
       {
@@ -67,11 +69,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Travel Agency in Salem & Madurai | Christ Holidays & Travels",
+    title: "Travel Agency & Tour Packages from Salem, Madurai & Tuticorin | Christ Holidays",
     description,
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
   formatDetection: { telephone: true, email: true, address: false },
 };
 
@@ -88,9 +89,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-IN" className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans">
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
-        <Script id="google-analytics" strategy="lazyOnload">
+      <body className="min-h-full flex flex-col bg-white pb-14 text-slate-900 font-sans md:pb-0">
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
         </Script>
         <a
@@ -100,11 +101,13 @@ export default function RootLayout({
           Skip to content
         </a>
         <JsonLd data={organizationGraph()} />
+        <ClickTracker />
         <Header />
         <main id="content" className="flex-1">
           {children}
         </main>
         <Footer />
+        <MobileCtaBar />
       </body>
     </html>
   );
