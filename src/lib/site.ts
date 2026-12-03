@@ -98,8 +98,9 @@ export const mainNav: NavItem[] = [
   { href: "/travel-experiences/honeymoon-packages", label: "Honeymoon" },
   {
     href: "/travel-experiences/group-tours",
-    label: "Groups",
+    label: "Family & Groups",
     children: [
+      { href: "/travel-experiences/family-holidays", label: "Family Holidays" },
       { href: "/travel-experiences/group-tours", label: "Group Tours" },
       { href: "/travel-experiences/corporate-tours", label: "Corporate Tours" },
     ],

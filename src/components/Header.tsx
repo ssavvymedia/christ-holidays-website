@@ -64,7 +64,7 @@ export default function Header() {
               Your Trusted Travel Partner
             </span>
           </div>
-          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-semibold text-navy">
+          <ul className="hidden flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-semibold text-navy md:flex">
             {branches.map((branch) => (
               <li key={branch.id}>
                 <a href={branch.tel} className="inline-flex min-h-11 items-center gap-1.5 rounded-full pr-1 hover:text-navy-light">
@@ -163,6 +163,15 @@ export default function Header() {
                 ))}
               </div>
             ))}
+            <div className="mt-2 border-t border-white/15 pt-3 md:hidden">
+              <p className="text-xs font-bold tracking-wide text-yellow uppercase">Call an office</p>
+              {branches.map((branch) => (
+                <a key={branch.id} href={branch.tel} className="flex min-h-11 items-center justify-between py-2 text-sm">
+                  <span>{branch.label}</span>
+                  <span className="font-semibold">{branch.display}</span>
+                </a>
+              ))}
+            </div>
           </nav>
         )}
       </div>

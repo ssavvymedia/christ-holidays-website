@@ -1,6 +1,7 @@
 export type Package = {
   slug: string;
   title: string;
+  metaDescription: string;
   destination: string;
   region: string;
   category: "domestic" | "international";
@@ -34,6 +35,8 @@ export const packages: Package[] = [
   {
     slug: "dubai-5-days-4-nights",
     title: "Dubai Tour Package",
+    metaDescription:
+      "Sample 5-day Dubai itinerary: city sights, a desert safari, the Marina and an optional Abu Dhabi day. Get a quote from our Tamil Nadu offices.",
     destination: "Dubai",
     region: "Middle East",
     category: "international",
@@ -57,6 +60,8 @@ export const packages: Package[] = [
   {
     slug: "singapore-4-days-3-nights",
     title: "Singapore Tour Package",
+    metaDescription:
+      "Sample 4-day Singapore itinerary for families and first-timers: Gardens by the Bay, Marina Bay and Sentosa. Get a quote from Salem, Madurai or Tuticorin.",
     destination: "Singapore",
     region: "Asia",
     category: "international",
@@ -79,6 +84,8 @@ export const packages: Package[] = [
   {
     slug: "kashmir-6-days-5-nights",
     title: "Kashmir Tour Package",
+    metaDescription:
+      "Sample 6-day Kashmir itinerary: Srinagar, a houseboat option, Gulmarg and Pahalgam day trips. Get a quote from Christ Holidays & Travels.",
     destination: "Kashmir",
     region: "North India",
     category: "domestic",
@@ -103,6 +110,8 @@ export const packages: Package[] = [
   {
     slug: "bali-5-days-4-nights",
     title: "Bali Tour Package",
+    metaDescription:
+      "Sample 5-day Bali itinerary mixing beach time, Ubud and temple visits, and a free day. Get a Bali quote from our Salem, Madurai or Tuticorin office.",
     destination: "Bali",
     region: "Asia",
     category: "international",
@@ -126,6 +135,8 @@ export const packages: Package[] = [
   {
     slug: "kerala-5-days-4-nights",
     title: "Kerala Tour Package",
+    metaDescription:
+      "Sample 5-day Kerala itinerary: Kochi, Munnar tea country and an Alleppey houseboat night. Get a quote from our Salem, Madurai or Tuticorin office.",
     destination: "Kerala",
     region: "South India",
     category: "domestic",
@@ -149,6 +160,8 @@ export const packages: Package[] = [
   {
     slug: "thailand-5-days-4-nights",
     title: "Thailand Tour Package",
+    metaDescription:
+      "Sample 5-day Thailand itinerary for Bangkok and Pattaya, or Phuket and the islands. Get a Thailand quote from Christ Holidays & Travels.",
     destination: "Thailand",
     region: "Asia",
     category: "international",
@@ -172,6 +185,8 @@ export const packages: Package[] = [
   {
     slug: "maldives-5-days-4-nights",
     title: "Maldives Tour Package",
+    metaDescription:
+      "Sample 5-day Maldives resort stay with speedboat or domestic-flight transfers from Malé. Resort, meal plan and price are set in your quote.",
     destination: "Maldives",
     region: "Asia",
     category: "international",
@@ -195,6 +210,8 @@ export const packages: Package[] = [
   {
     slug: "andaman-6-days-5-nights",
     title: "Andaman Tour Package",
+    metaDescription:
+      "Sample 6-day Andaman itinerary: Port Blair, Havelock (Swaraj Dweep) and Neil Island by ferry. Get a quote from our Tamil Nadu offices.",
     destination: "Andaman",
     region: "Islands",
     category: "domestic",
@@ -219,6 +236,8 @@ export const packages: Package[] = [
   {
     slug: "goa-4-days-3-nights",
     title: "Goa Tour Package",
+    metaDescription:
+      "Sample 4-day Goa beach holiday in North or South Goa, with optional Old Goa sightseeing. Get a Goa quote from Salem, Madurai or Tuticorin.",
     destination: "Goa",
     region: "South India",
     category: "domestic",
@@ -241,6 +260,8 @@ export const packages: Package[] = [
   {
     slug: "ooty-3-days-2-nights",
     title: "Ooty Tour Package",
+    metaDescription:
+      "Sample 3-day Ooty and Coonoor trip: Botanical Garden, Ooty Lake and Doddabetta, with Salem pickup on request. Get a quote from Christ Holidays.",
     destination: "Ooty",
     region: "South India",
     category: "domestic",
@@ -262,6 +283,8 @@ export const packages: Package[] = [
   {
     slug: "malaysia-5-days-4-nights",
     title: "Malaysia Tour Package",
+    metaDescription:
+      "Sample 5-day Malaysia itinerary: Kuala Lumpur with Langkawi, Penang or Genting. Get a Malaysia quote from our Salem, Madurai or Tuticorin office.",
     destination: "Malaysia",
     region: "Asia",
     category: "international",
@@ -285,6 +308,8 @@ export const packages: Package[] = [
   {
     slug: "sri-lanka-6-days-5-nights",
     title: "Sri Lanka Tour Package",
+    metaDescription:
+      "Sample 6-day Sri Lanka loop: Sigiriya, Kandy, Nuwara Eliya tea country and a south-coast beach. Get a quote from Christ Holidays & Travels.",
     destination: "Sri Lanka",
     region: "Asia",
     category: "international",
@@ -309,6 +334,8 @@ export const packages: Package[] = [
   {
     slug: "europe-multi-city",
     title: "Europe Tour Package",
+    metaDescription:
+      "Sample multi-city Europe itinerary built around the countries and month you choose, with Schengen visa guidance. Get a quote from Christ Holidays.",
     destination: "Europe",
     region: "Europe",
     category: "international",

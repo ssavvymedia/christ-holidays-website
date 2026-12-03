@@ -1,7 +1,15 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FocusEvent, FormEvent, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/site";
+
+// Set on focus (not during render) so the static HTML never carries the build date.
+// Uses the visitor's local date in YYYY-MM-DD, so past dates cannot be picked.
+function setMinToToday(event: FocusEvent<HTMLInputElement>) {
+  const now = new Date();
+  event.currentTarget.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
 
 export default function TripForm() {
   const [travelType, setTravelType] = useState("");
@@ -18,6 +26,7 @@ export default function TripForm() {
       date && `Travel date: ${date}`,
       travellers && `Travellers: ${travellers}`,
     ].filter(Boolean);
+    trackEvent("generate_lead", { form: "trip_planner", travel_type: travelType || undefined, destination: destination || undefined });
     const url = whatsappLink(parts.join(" "));
     const opened = window.open(url, "_blank", "noopener,noreferrer");
     if (!opened) window.location.href = url;
@@ -59,7 +68,7 @@ export default function TripForm() {
         <label htmlFor="trip-date" className="sr-only">
           Travel date
         </label>
-        <input id="trip-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} className={field} />
+        <input id="trip-date" type="date" onFocus={setMinToToday} value={date} onChange={(event) => setDate(event.target.value)} className={field} />
       </div>
       <div>
         <label htmlFor="trip-travellers" className="sr-only">

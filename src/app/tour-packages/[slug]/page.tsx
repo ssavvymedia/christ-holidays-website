@@ -17,9 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const pkg = packages.find((item) => item.slug === slug);
   if (!pkg) return {};
+  // Titled as an itinerary so these sample pages do not compete with the
+  // destination pages that target "{destination} tour packages".
+  const length = pkg.duration.includes("Days") ? pkg.duration.replace(" / ", " ") : "Multi-City";
   return pageMetadata({
-    title: `${pkg.title} (${pkg.duration})`,
-    description: `${pkg.overview} Enquire for the price with Christ Holidays & Travels in Salem, Madurai or Thoothukudi.`,
+    title: `${pkg.destination} ${length} Itinerary (Sample Plan)`,
+    description: pkg.metaDescription,
     path: `/tour-packages/${pkg.slug}`,
   });
 }

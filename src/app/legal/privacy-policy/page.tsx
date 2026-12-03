@@ -60,9 +60,20 @@ export default function PrivacyPolicy() {
           </p>
         </section>
         <section>
-          <h2 className="text-2xl font-extrabold text-navy">Cookies and logs</h2>
+          <h2 className="text-2xl font-extrabold text-navy">Cookies, analytics and logs</h2>
           <p className="mt-3 leading-relaxed">
-            This website does not run an advertising cookie programme and does not include a marketing tracker. The host may keep technical logs, such as browser type and IP address, so the site can be served and protected.
+            This website uses Google Analytics 4 to understand how visitors use the site. Google Analytics sets first-party cookies (such as <code>_ga</code>) and records the pages viewed, the approximate location, the device and browser, and actions such as tapping a WhatsApp, call or email link or sending the enquiry form. We use this only in summary form, to see which pages are useful and which bring enquiries. We do not use it to show you advertising. Your name, phone number and message are not sent to Google Analytics.
+          </p>
+          <p className="mt-3 leading-relaxed">
+            You can block or delete these cookies in your browser settings, or install the{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" className="font-semibold text-navy underline" rel="noopener noreferrer" target="_blank">
+              Google Analytics opt-out browser add-on
+            </a>
+            . Google&apos;s use of this data is described in its{" "}
+            <a href="https://policies.google.com/privacy" className="font-semibold text-navy underline" rel="noopener noreferrer" target="_blank">
+              privacy policy
+            </a>
+            . The host may also keep technical logs, such as browser type and IP address, so the site can be served and protected.
           </p>
         </section>
         <section>
