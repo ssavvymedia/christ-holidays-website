@@ -59,7 +59,7 @@ The site is a **technically clean, fast, well-built Next.js site with very littl
 
    The copy repeatedly says what the company will *not* commit to ("No fixed fare", "Weather is never guaranteed", "Approval is not guaranteed"). That is honest, but it gives Google and AI engines nothing to quote.
 2. **The brand entity is broken across the web.** The new site says:
-   - founded **2017**
+   - founded **2012** (the owner later confirmed this; do not publish another year)
    - **no street address** ("Street addresses are not listed on this website")
    - no social profiles, reviews or awards
 
@@ -474,7 +474,7 @@ The FAQ "What is included in a package?" answers with "the quotation… confirms
 | Factor | Finding | Evidence |
 |---|---|---|
 | Entity name | Inconsistent | Site and schema use "Christ Holidays & Travels". The logo reads "Christ Holiday's & Travels Pvt. Ltd.". Social and Justdial use "Christ Holidays And Travels Pvt Ltd" (THIRD-PARTY). |
-| Founding date | **Conflicting** | The site says 2017. The search-indexed old site says 25/12/2012. Justdial says 2007. Another listing says 2009 (THIRD-PARTY). |
+| Founding date | **Owner confirmed 2012** | The official founding year is 2012. The search-indexed old site says 25/12/2012. Justdial says 2007. Another listing says 2009 (THIRD-PARTY). Publish 2012 only. |
 | Address | **Absent on site** | The site says "Street addresses are not listed on this website". The old site and Justdial show "32, Advaitha Ashram Road, Opp. New Bus Stand Road, Swarnapuri, Salem 636004" (THIRD-PARTY). |
 | Organization schema | Good structure | `Organization` + `TravelAgency`, `legalName`, founder `Person`, three branch `TravelAgency`/`LocalBusiness` nodes with `parentOrganization`, all linked by `@id`. |
 | `sameAs` | **Missing** | No links to Instagram `@christholidays`, Facebook, Justdial, LinkedIn, GBP or MCA company records. |
@@ -486,12 +486,12 @@ The FAQ "What is included in a package?" answers with "the quotation… confirms
 | Machine-readable summary | None | There is no `/llms.txt`. It is optional and unproven, but cheap to add. |
 
 **GEO recommendations, in order:**
-1. **Reconcile the facts first.** Agree one legal name, one brand name, one founding story, and one NAP per office. Publish them on `/about` and `/locations/*`, and update GBP, Justdial, IndiaMART, Facebook, Instagram and the MCA filing to match. If 2012 or 2007 was a predecessor business and 2017 the Pvt. Ltd. incorporation, **say exactly that** on `/about`. LLMs will repeat whichever version appears most consistently.
+1. **Reconcile the facts first.** Agree one legal name, one brand name, one founding story, and one NAP per office. Publish them on `/about` and `/locations/*`, and update GBP, Justdial, IndiaMART, Facebook, Instagram and the MCA filing to match. The owner confirmed the official founding year is 2012. Publish that year on `/about`. LLMs will repeat whichever version appears most consistently.
 2. **Add `sameAs`** to the Organization node, listing every official profile. Add `foundingDate`, `address` with `streetAddress` and `postalCode`, `geo`, `openingHoursSpecification`, `vatID` or GST number if appropriate, `hasMap` (the GBP URL), and `knowsAbout` (destinations).
 3. **Publish citable first-party facts.** For example:
    - "Our most-booked international destination from Madurai in 2026 was …"
    - "Typical Dubai 5N cost from Madurai in March: ₹X–₹Y"
-   - "We have planned N trips since 2017"
+   - "We have planned N trips since 2012"
 
    Original numbers are what LLMs cite.
 4. **Author pages.** Create `/about/dr-b-absal-sherif` and pages for named travel consultants with photos, experience and destinations visited. Attribute every guide to an author.
@@ -757,7 +757,7 @@ Root HTML responded in about 30 ms (Vercel CDN `x-vercel-cache: HIT`, statically
 | ID | Finding | Evidence | Priority | Fix |
 |---|---|---|---|---|
 | LOC-01 | **No street addresses on the site** | `/contact`: "Street addresses are not listed on this website". The FAQ says the same. Location pages say "shared when you arrange a visit". | **Critical** | Publish the full address, PIN code, opening hours and an embedded map for each **real, staffed** office. Without an address a page cannot be a strong local landing page, and Google cannot match the site to a GBP pin. |
-| LOC-02 | NAP and founding inconsistent across the web | THIRD-PARTY: the old site and Justdial show "32, Advaitha Ashram Road, Opp. New Bus Stand Road, Swarnapuri, Salem 636004", Justdial says "founded 2007", the old site says 2012, and the new site says 2017. Phone numbers also reportedly differ between sources. | **Critical** | Build a citation sheet (Justdial, Sulekha, IndiaMART, TourTravelWorld, Facebook ×2, Instagram, GBP ×3, MCA) and correct each listing to one NAP per office. |
+| LOC-02 | NAP and founding inconsistent across the web | THIRD-PARTY: the old site and Justdial show "32, Advaitha Ashram Road, Opp. New Bus Stand Road, Swarnapuri, Salem 636004", Justdial says "founded 2007", and the old site says 2012. The owner confirmed 2012 as the official founding year. Phone numbers also reportedly differ between sources. | **Critical** | Build a citation sheet (Justdial, Sulekha, IndiaMART, TourTravelWorld, Facebook ×2, Instagram, GBP ×3, MCA) and correct each listing to one NAP per office. |
 | LOC-03 | Google Business Profiles not linked or verified from the site | No GBP link, `hasMap` or review link anywhere | High | Claim or verify one GBP **per staffed office**, with primary category "Travel agency", secondary "Tour operator" and "Visa consultant" if true. Link each from its location page and from `sameAs`. |
 | LOC-04 | Reviews not used | THIRD-PARTY: Justdial reported 4.8★ from 188 reviews. The site shows zero. | High | Show a review widget or quotes with a source link and date. Start a GBP review request after every trip (WhatsApp template with a direct review link). Reply to every review. |
 | LOC-05 | Two Facebook pages | THIRD-PARTY: `facebook.com/Christholidays/` and `facebook.com/people/Christ-Holidays-Travels-Pvt-Ltd/61551403841867/` | Medium | Merge them, or mark one as official. |

@@ -11,7 +11,7 @@ export const founder = {
   name: "Dr. B. Absal Sherif",
   qualifications: "BBA, MBA, Doctorate of Commerce",
   yearsInTravel: "18 years in travel, working in the industry since 2008",
-  founded: 2017,
+  founded: 2012,
   previous: ["Country Club", "Club Mahindra", "Sterling Holidays", "Radisson Hotel Group"],
 } as const;
 

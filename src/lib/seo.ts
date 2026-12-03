@@ -217,8 +217,8 @@ export function organizationGraph() {
         email: EMAIL,
         telephone: "+919629879026",
         sameAs: organizationSameAs,
-        description:
-          "Christ Holidays & Travels was founded in 2017 by Dr. B. Absal Sherif. The company plans domestic and international holidays from offices in Salem, Madurai and Thoothukudi, Tamil Nadu, India.",
+        foundingDate: String(founder.founded),
+        description: `Christ Holidays & Travels was founded in ${founder.founded} by Dr. B. Absal Sherif. The company plans domestic and international holidays from offices in Salem, Madurai and Thoothukudi, Tamil Nadu, India.`,
         founder: { "@id": `${SITE_URL}/#founder` },
         location: branches.map((branch) => ({ "@id": `${SITE_URL}/#${branch.id}` })),
         subOrganization: branches.map((branch) => ({ "@id": `${SITE_URL}/#${branch.id}` })),
