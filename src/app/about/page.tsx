@@ -10,7 +10,7 @@ import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Us: Founder Dr. B. Absal Sherif",
   description:
-    "Founded in 2017 by Dr. B. Absal Sherif, in travel since 2008. Christ Holidays & Travels serves Salem, Madurai and Thoothukudi.",
+    "Founded in 2012 by Dr. B. Absal Sherif, in travel since 2008. Christ Holidays & Travels serves Salem, Madurai and Thoothukudi.",
   path: "/about",
 });
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
             About <span className="mark-line">Christ Holidays & Travels</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-navy/80">
-            A travel company started in 2017, planning domestic and international holidays from offices in Salem, Madurai and Thoothukudi.
+            A travel company started in 2012, planning domestic and international holidays from offices in Salem, Madurai and Thoothukudi.
           </p>
         </div>
       </section>
@@ -84,7 +84,7 @@ export default function AboutPage() {
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-slate-700">
               <p>
-                Christ Holidays & Travels was started in 2017 by Dr. B. Absal Sherif, a travel industry professional with experience in the sector since 2008.
+                Christ Holidays & Travels was started in 2012 by Dr. B. Absal Sherif, a travel industry professional with experience in the sector since 2008.
               </p>
               <p>
                 The company helps individuals, families, groups and corporates plan domestic and international holidays, including honeymoon and group travel, along with visa and flight support.
@@ -131,7 +131,7 @@ export default function AboutPage() {
               <h3 className="mt-1 text-3xl font-extrabold text-navy">Dr. B. Absal Sherif</h3>
               <p className="mt-2 text-navy/80">BBA, MBA, Doctorate of Commerce</p>
               <p className="mt-6 text-[15px] leading-relaxed text-slate-700">
-                18 years of travel industry work experience, working in the travel industry since 2008. He started Christ Holidays & Travels in 2017.
+                18 years of travel industry work experience, working in the travel industry since 2008. He started Christ Holidays & Travels in 2012.
               </p>
 
               <h4 className="mt-10 text-xl font-extrabold text-navy">Career background</h4>
@@ -145,7 +145,7 @@ export default function AboutPage() {
                 <li className="relative">
                   <span className="absolute top-1.5 -left-[1.92rem] h-3.5 w-3.5 rounded-full bg-navy ring-4 ring-sky" />
                   <p className="font-semibold text-navy">Christ Holidays & Travels</p>
-                  <p className="text-sm text-slate-600">Started in 2017</p>
+                  <p className="text-sm text-slate-600">Started in 2012</p>
                 </li>
               </ol>
             </div>

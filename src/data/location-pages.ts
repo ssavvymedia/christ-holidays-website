@@ -34,12 +34,12 @@ export const salemLocation: PageContent = {
   title: "Travel Agency in Salem | Tour Packages & Visa Help – Christ Holidays",
   absolute: true,
   description:
-    "Salem head office of Christ Holidays & Travels since 2017. Domestic & international tour packages, honeymoons, flights and visa help. Call +91 96298 79026.",
+    "Salem head office of Christ Holidays & Travels since 2012. Domestic & international tour packages, honeymoons, flights and visa help. Call +91 96298 79026.",
   crumbs: [home, offices, { name: "Salem", path: "/locations/salem" }],
   eyebrow: "Head office",
   h1: "Travel Agency in Salem – Christ Holidays & Travels (Head Office)",
   intro: [
-    "Christ Holidays & Travels is a travel agency and tour operator with its head office in Salem. Dr. B. Absal Sherif founded the company in 2017. He has worked in the travel industry since 2008, and holds a BBA, an MBA and a Doctorate of Commerce. Before he started the company he worked with Country Club, Club Mahindra, Sterling Holidays and Radisson Hotel Group.",
+    "Christ Holidays & Travels is a travel agency and tour operator with its head office in Salem. Dr. B. Absal Sherif founded the company in 2012. He has worked in the travel industry since 2008, and holds a BBA, an MBA and a Doctorate of Commerce. Before he started the company he worked with Country Club, Club Mahindra, Sterling Holidays and Radisson Hotel Group.",
     "Call the Salem office on +91 96298 79026. That number is also the company WhatsApp. Families, couples and groups use it to plan a holiday inside India or overseas, and to ask about flights, hotels and visa documents for the same trip.",
   ],
   sections: [
@@ -117,7 +117,7 @@ export const salemLocation: PageContent = {
   related: [
     { title: "Madurai office", text: "The Madurai branch number is +91 63743 95526.", href: "/locations/madurai" },
     { title: "Thoothukudi office", text: "Thoothukudi, also called Tuticorin, is +91 77081 04235.", href: "/locations/thoothukudi" },
-    { title: "About the company", text: "Founded in 2017 by Dr. B. Absal Sherif.", href: "/about" },
+    { title: "About the company", text: "Founded in 2012 by Dr. B. Absal Sherif.", href: "/about" },
   ],
   whatsapp: "Hello Christ Holidays, I would like to speak with the Salem head office about a holiday.",
   phones: [{ label: salem.shortLabel, tel: salem.tel, display: salem.display }],
@@ -133,7 +133,7 @@ export const maduraiLocation: PageContent = {
   eyebrow: "Madurai branch",
   h1: "Travel Agency & Tour Operator in Madurai",
   intro: [
-    "Christ Holidays & Travels is a travel agency and tour operator in Madurai. The Madurai branch is the local number for travellers who want to speak to someone in the city: +91 63743 95526. The company was founded in 2017 by Dr. B. Absal Sherif, who has worked in the travel industry since 2008. Salem is the head office. Thoothukudi, also called Tuticorin, is the third office.",
+    "Christ Holidays & Travels is a travel agency and tour operator in Madurai. The Madurai branch is the local number for travellers who want to speak to someone in the city: +91 63743 95526. The company was founded in 2012 by Dr. B. Absal Sherif, who has worked in the travel industry since 2008. Salem is the head office. Thoothukudi, also called Tuticorin, is the third office.",
     "Domestic tour operators in Madurai and international tour operators in Madurai are the same team here. You can plan a holiday inside India, a trip abroad, a honeymoon, a group departure or a company movement, and ask about flights, hotels and visa steps in the same conversation.",
   ],
   sections: [

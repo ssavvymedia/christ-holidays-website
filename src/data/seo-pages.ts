@@ -47,7 +47,7 @@ export const packagesFromSalem: PageContent = {
   eyebrow: "Salem head office",
   h1: "Tour Packages from Salem",
   intro: [
-    "Christ Holidays & Travels plans tour packages from Salem at its head office. The company was founded in 2017 by Dr. B. Absal Sherif, who has worked in the travel industry since 2008. Call +91 96298 79026, which is also WhatsApp, and say whether you want a domestic holiday, a trip abroad, a honeymoon or a group.",
+    "Christ Holidays & Travels plans tour packages from Salem at its head office. The company was founded in 2012 by Dr. B. Absal Sherif, who has worked in the travel industry since 2008. Call +91 96298 79026, which is also WhatsApp, and say whether you want a domestic holiday, a trip abroad, a honeymoon or a group.",
     "The pages linked below describe the kind of trip that can be planned. They do not show a fare. The Salem office replies with an outline and a written quote after you share dates and the number of travellers.",
   ],
   sections: [
@@ -134,7 +134,7 @@ export const packagesFromMadurai: PageContent = {
   eyebrow: "Madurai branch",
   h1: "Tour Packages from Madurai",
   intro: [
-    "Tour packages from Madurai are planned by the Christ Holidays & Travels branch on +91 63743 95526. The branch is a travel agency and tour operator for people who want a Madurai phone number. Salem, founded in 2017 by Dr. B. Absal Sherif, remains the head office and the WhatsApp number.",
+    "Tour packages from Madurai are planned by the Christ Holidays & Travels branch on +91 63743 95526. The branch is a travel agency and tour operator for people who want a Madurai phone number. Salem, founded in 2012 by Dr. B. Absal Sherif, remains the head office and the WhatsApp number.",
     "Use this page to reach the trips the branch already describes: Kerala and other South Indian holidays, North India, and the international routes. No price is printed here.",
   ],
   sections: [
@@ -235,7 +235,7 @@ export const internationalFromSalem: PageContent = {
   eyebrow: "Salem head office",
   h1: "International Tour Packages from Salem",
   intro: [
-    "International tour packages from Salem are handled at the Christ Holidays & Travels head office. Call +91 96298 79026 or use WhatsApp on that number. The company was founded in 2017 by Dr. B. Absal Sherif, who has been in the travel industry since 2008, including time with Country Club, Club Mahindra, Sterling Holidays and Radisson Hotel Group.",
+    "International tour packages from Salem are handled at the Christ Holidays & Travels head office. Call +91 96298 79026 or use WhatsApp on that number. The company was founded in 2012 by Dr. B. Absal Sherif, who has been in the travel industry since 2008, including time with Country Club, Club Mahindra, Sterling Holidays and Radisson Hotel Group.",
     "Salem travellers use this office for a first trip abroad and for a return visit. The destination pages describe the holiday. The quote, not this page, names the hotel, the flights and any visa help you asked for.",
   ],
   sections: [
@@ -311,7 +311,7 @@ export const internationalFromMadurai: PageContent = {
   eyebrow: "Madurai branch",
   h1: "International Tour Packages from Madurai",
   intro: [
-    "International tour packages from Madurai are quoted by the Christ Holidays & Travels branch on +91 63743 95526. People who want to stay on a Madurai call use this number. WhatsApp still reaches the Salem head office on +91 96298 79026. The company was founded in 2017 by Dr. B. Absal Sherif.",
+    "International tour packages from Madurai are quoted by the Christ Holidays & Travels branch on +91 63743 95526. People who want to stay on a Madurai call use this number. WhatsApp still reaches the Salem head office on +91 96298 79026. The company was founded in 2012 by Dr. B. Absal Sherif.",
     "This page is the overseas list for that branch. It is not a copy of the Salem page with the city name swapped. The calls, the examples and the next step are the Madurai office’s.",
   ],
   sections: [
