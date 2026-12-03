@@ -1,6 +1,6 @@
 # Fix Log: Session 2 (2 December 2026)
 
-All fixes are on branch `claude/admiring-faraday-srlyp1`. **They are not live until the branch is merged and deployed.**
+All fixes below were merged to `main` in PR #4 (commit `edade52`) and verified live on 3 December 2026. See `audit/HANDOVER.md` for the next steps.
 
 ## Verification
 - `eslint`, `tsc --noEmit` and `next build` all pass.
